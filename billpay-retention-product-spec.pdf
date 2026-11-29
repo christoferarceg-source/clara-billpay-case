@@ -1,0 +1,70 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 1 /Kids [3 0 R] >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /R 4 0 R /B 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+6 0 obj
+<< /Length 3813 >>
+stream
+0.93 0.96 0.94 rg 0 673 612 119 re f
+BT /B 10 Tf 0.13 0.34 0.27 rg 47 747 Td (CLARA  /  BILLPAY MEXICO) Tj ET
+BT /B 31 Tf 0.09 0.23 0.19 rg 47 711 Td (Retention investigation) Tj ET
+BT /R 12 Tf 0.13 0.34 0.27 rg 47 688 Td (Product specification) Tj ET
+BT /B 13 Tf 0.13 0.34 0.27 rg 47 646 Td (Problem and user story) Tj ET
+BT /R 10.5 Tf 0.11 0.16 0.15 rg 47 627 Td (When the retention dashboard reports a drop, a Product or Customer Success reviewer needs to know) Tj ET
+BT /R 10.5 Tf 0.11 0.16 0.15 rg 47 613 Td (what happened before choosing an action. A company with no settled BillPay payment for 30 days) Tj ET
+BT /R 10.5 Tf 0.11 0.16 0.15 rg 47 599 Td (may have paid elsewhere, had a quiet billing cycle, or lost invoice coverage.) Tj ET
+BT /B 13 Tf 0.13 0.34 0.27 rg 47 573 Td (1. Open the flagged accounts) Tj ET
+BT /R 10.5 Tf 0.11 0.16 0.15 rg 47 554 Td (Click Inactive companies on the dashboard. The account list must match the dashboard count for) Tj ET
+BT /R 10.5 Tf 0.11 0.16 0.15 rg 47 540 Td (the same reporting date and population. Show company ID and case-defined retention state. Label) Tj ET
+BT /R 10.5 Tf 0.11 0.16 0.15 rg 47 526 Td (the 30-day dashboard flag separately from the case state.) Tj ET
+BT /B 13 Tf 0.13 0.34 0.27 rg 47 500 Td (2. Review company evidence) Tj ET
+BT /R 10.5 Tf 0.11 0.16 0.15 rg 47 481 Td (Open a company timeline from the list. Show bills due, known payment channels, and gaps in) Tj ET
+BT /R 10.5 Tf 0.11 0.16 0.15 rg 47 467 Td (invoice coverage. Distinguish rejected transfers, settled transfers with no invoice link, and) Tj ET
+BT /R 10.5 Tf 0.11 0.16 0.15 rg 47 453 Td (transfers that were linked manually. Keep unknown payment outcomes visible.) Tj ET
+BT /B 13 Tf 0.13 0.34 0.27 rg 47 427 Td (3. Suggest a next step) Tj ET
+BT /R 10.5 Tf 0.11 0.16 0.15 rg 47 408 Td (Show the evidence behind the suggestion. For incomplete coverage, check the invoice connection.) Tj ET
+BT /R 10.5 Tf 0.11 0.16 0.15 rg 47 394 Td (For a known billing cycle, revisit when the next bill is due. For recurring bills paid elsewhere) Tj ET
+BT /R 10.5 Tf 0.11 0.16 0.15 rg 47 380 Td (and prior matching friction, investigate reconciliation. If evidence is inconclusive, show what) Tj ET
+BT /R 10.5 Tf 0.11 0.16 0.15 rg 47 366 Td (is missing.) Tj ET
+BT /B 13 Tf 0.13 0.34 0.27 rg 47 340 Td (Case submission scope) Tj ET
+BT /R 10.5 Tf 0.11 0.16 0.15 rg 47 321 Td (Build one path from the dashboard to an account decision. Use company_review.csv for) Tj ET
+BT /R 10.5 Tf 0.11 0.16 0.15 rg 47 307 Td (company-level metrics and the input CSVs for the timeline. The five-column export must run) Tj ET
+BT /R 10.5 Tf 0.11 0.16 0.15 rg 47 293 Td (offline with one command on an unseen folder with the same input schema. Outreach and payment) Tj ET
+BT /R 10.5 Tf 0.11 0.16 0.15 rg 47 279 Td (workflow changes are pilot work.) Tj ET
+BT /B 13 Tf 0.13 0.34 0.27 rg 47 253 Td (Success measures) Tj ET
+BT /R 10.5 Tf 0.11 0.16 0.15 rg 47 234 Td (Tool: time to reach an evidence-backed next step versus manual review. Pilot: change in BillPay) Tj ET
+BT /R 10.5 Tf 0.11 0.16 0.15 rg 47 220 Td (share of eligible supplier payments and incremental contribution versus a comparable group.) Tj ET
+BT /B 13 Tf 0.13 0.34 0.27 rg 47 194 Td (Demo acceptance test) Tj ET
+BT /R 10.5 Tf 0.11 0.16 0.15 rg 47 175 Td (Open an inactive manufacturer from the dashboard. Show seven invoices paid elsewhere and earlier) Tj ET
+BT /R 10.5 Tf 0.11 0.16 0.15 rg 47 161 Td (settled bulk transfers without invoice links. The reviewer can explain why the evidence warrants) Tj ET
+BT /R 10.5 Tf 0.11 0.16 0.15 rg 47 147 Td (investigating whether reconciliation contributed to the switch.) Tj ET
+0.77 0.83 0.8 RG 47 44 m 565 44 l S
+BT /B 8 Tf 0.27 0.37 0.33 rg 47 27 Td (CLARA PRODUCT LEAD CASE  /  PRODUCT SPECIFICATION) Tj ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000249 00000 n 
+0000000319 00000 n 
+0000000394 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+4258
+%%EOF

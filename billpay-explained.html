@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What happened to BillPay?</title>
+<style>
+:root{color-scheme:light;--ink:#172b29;--muted:#465d59;--line:#ccd9d3;--paper:#f5f7f2;--green:#184d40}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.6 system-ui,sans-serif}
+main{width:min(900px,100% - 36px);margin:44px auto 64px}
+header{background:#143a32;color:#fff;border-radius:23px;padding:clamp(23px,5vw,48px)}
+header p{color:#e0eee6;max-width:62ch}
+h1,h2,h3,p{margin:0 0 .65em}
+h1{font:500 clamp(2.5rem,7vw,4.5rem)/1.03 Georgia,serif;letter-spacing:-.045em}
+h2{font:500 clamp(1.65rem,4vw,2.3rem)/1.15 Georgia,serif}
+h3{font-size:1rem}
+section{margin-top:36px}
+.flow,.evidence,.options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.flow div,.options article{padding:15px;border:1px solid var(--line);border-radius:14px}
+small,.muted{color:var(--muted)}
+fieldset{margin:0;padding:0;border:0;min-width:0}
+legend{margin-bottom:8px;font-weight:650}
+label{display:inline-flex;align-items:center;min-height:44px;padding:7px 13px;margin:0 4px 8px 0;border:1px solid var(--line);border-radius:22px;background:white;cursor:pointer}
+input{position:absolute;width:1px;height:1px;clip-path:inset(50%)}
+input:focus-visible+label{outline:3px solid #346dd0;outline-offset:2px}
+input:checked+label{color:white;background:var(--green);border-color:var(--green)}
+.panel{display:none;background:white;border:1px solid var(--line);border-radius:16px;padding:clamp(16px,4vw,26px);margin-top:8px}
+#bank:checked~#bank-panel,#cycle:checked~#cycle-panel,#gap:checked~#gap-panel{display:block}
+.evidence{margin:15px 0}
+.evidence div{background:#edf3ee;border-radius:9px;padding:12px}
+.evidence strong{display:block}
+details{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+summary{cursor:pointer;font-weight:650;min-height:44px;padding:8px 0}
+footer{border-top:1px solid var(--line);margin-top:32px;padding-top:16px}
+header nav{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:20px;padding-top:14px;border-top:1px solid #ffffff2e}
+header nav a{color:#cfe8d9;min-height:44px;display:inline-flex;align-items:center;text-underline-offset:3px}
+header nav a:hover,header nav a:focus-visible{color:#fff}
+@media(max-width:610px){main{margin-top:18px}.flow,.evidence,.options{grid-template-columns:1fr}}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.tabs button{font:inherit;min-height:44px;border:1px solid var(--line);border-radius:22px;padding:7px 15px;background:white;color:var(--ink);cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--green);color:white;border-color:var(--green)}
+#retention-panel{--viz-series-1:#28715c}
+#retention-panel .track{border-radius:3px;background:#dfe9e3}
+#retention-panel .mark{border-radius:3px}
+.segment-focus{margin-top:32px;padding-top:22px;border-top:1px solid var(--line)}
+.segment-table{overflow-x:auto;margin:14px 0;padding-bottom:3px}
+.segment-table table{width:100%;min-width:510px;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.segment-table th,.segment-table td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left}
+.segment-table td{text-align:right;white-space:nowrap}
+.segment-table thead th:not(:first-child){text-align:right}
+.segment-table tbody th{font-weight:500}
+.segment-table .priority{background:#e1eee6;font-weight:700}
+.segment-table .priority th{font-weight:700}
+.option-comparison{margin:18px 0}
+.option-table{min-width:810px}
+.option-table td:nth-child(3),.option-table td:last-child{text-align:left;white-space:normal;vertical-align:top;min-width:170px}
+.option-table th{vertical-align:top}
+.investment-visual{margin:20px 0}
+.investment-charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:10px 0 18px}
+.investment-charts figure{margin:0;padding:12px;background:#fff;border:1px solid var(--line);border-radius:10px}
+.investment-charts figcaption{margin-bottom:10px}
+.investment-charts figcaption small{display:block}
+.investment-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;padding:5px 0;font-size:.88rem}
+.investment-row strong{font-variant-numeric:tabular-nums}
+.investment-row.recommended{color:var(--green);font-weight:700}
+.investment-track{grid-column:1/-1;display:flex;height:8px;background:#e9f0eb;border-radius:4px;overflow:hidden}
+.investment-track i{background:#28715c}.investment-track b{background:#916529}
+.investment-legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px;font-size:.82rem}
+.investment-legend span::before{content:"";display:inline-block;width:8px;height:8px;background:#28715c;margin-right:5px}
+.investment-legend span+span::before{background:#916529}
+.investment-timeline{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:0;gap:12px}
+.investment-timeline li{border-top:3px solid #28715c;padding-top:8px}
+.investment-timeline p{margin:4px 0 0}
+@media(max-width:660px){.investment-charts,.investment-timeline{grid-template-columns:1fr}}
+.financial-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0}
+.financial-card{min-width:0;background:white;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.financial-card-priority{background:#e9f3ed;border-color:#bed7c9}
+.financial-card h4{margin:0 0 6px;font-size:1rem}
+.financial-cost{display:flex;gap:6px 10px;align-items:baseline;flex-wrap:wrap}
+.financial-cost strong{font-size:1.4rem;color:var(--green)}
+.financial-cost span{color:var(--muted);font-size:.9rem}
+.financial-card ul{padding-left:1.15em;margin:8px 0 0}
+.financial-card li+li{margin-top:6px}
+@media(max-width:660px){.financial-cards{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p>CLARA · PRODUCT LEAD CASE</p>
+<h1>What happened to BillPay?</h1>
+<p>Clara’s dashboard says many customers stopped paying through BillPay. Your job is to find out why, estimate how much Clara could earn by addressing it, and decide what the team should build over the next two quarters.</p>
+<nav aria-label="Case deliverables">
+<a href="#decision">Decision memo</a>
+<a href="billpay-app/output/index.html" data-app="index.html">Retention investigation app ↗</a>
+<a href="billpay-app/output/company_review.csv" data-app="company_review.csv">company_review.csv ↓</a>
+</nav>
+</header>
+
+<div class="tabs" role="tablist" aria-label="BillPay walkthrough">
+<button type="button" role="tab" id="walkthrough-tab" aria-controls="walkthrough-panel" aria-selected="true">Case walkthrough</button>
+<button type="button" role="tab" id="decision-tab" aria-controls="decision-panel" aria-selected="false" tabindex="-1">Decision memo</button>
+</div>
+<div id="walkthrough-panel" role="tabpanel" aria-labelledby="walkthrough-tab">
+<section>
+<h2>First, picture one supplier bill</h2>
+<div class="flow">
+<div><strong>1. A bill comes due</strong><br>A company owes a supplier MXN 10,000.</div>
+<div><strong>2. The company pays</strong><br>BillPay sends the money through SPEI, Mexico’s bank transfer system. The company can use its own money or Clara’s credit line.</div>
+<div><strong>3. Finance closes the books</strong><br>The team links the transfer to the invoice so its accounting records show what was paid. That step is called reconciliation.</div>
+</div>
+</section>
+
+<section>
+<h2>How Clara helps the team pay that bill</h2>
+<p>Clara’s Mexico release notes describe the steps an accounts payable analyst takes when paying a supplier.</p>
+<ol>
+<li><strong>Add the supplier.</strong> Upload recipients together or add one by hand. Clara validates the bank account number (CLABE) and other details.</li>
+<li><strong>Create the payment.</strong> Pick the supplier, enter the amount and payment description, and attach the invoice when applicable.</li>
+<li><strong>Choose how to fund it.</strong> Use company funds or pay the supplier now with Clara’s credit line and pay Clara later. The release describes daily or fixed financing fees and shows the price before confirmation.</li>
+<li><strong>Get approval and send.</strong> Clara notifies the configured approvers, sends the SPEI transfer after approval, and provides proof of payment.</li>
+</ol>
+<p>Bill Pay also handles recurring services such as electricity and rent. Bulk recipient setup reduces the work of adding suppliers. After the transfer, the finance team still needs to know which invoices it paid. That’s where the case’s reconciliation question begins.</p>
+<p class="muted">Use the case packet’s fictional pricing and promotion rules for the financial analysis. The release notes describe the public product.</p>
+</section>
+
+<section>
+<h2>Same dashboard label, three different stories</h2>
+<p>Clara’s dashboard says <strong>“inactive”</strong> when it sees no successful BillPay payment in the last 30 days. Pick a company to see what else you need to know.</p>
+<fieldset>
+<legend>Illustrative companies</legend>
+<input type="radio" name="example" id="bank" aria-controls="bank-panel" checked><label for="bank">A · Manufacturer</label>
+<input type="radio" name="example" id="cycle" aria-controls="cycle-panel"><label for="cycle">B · Small workshop</label>
+<input type="radio" name="example" id="gap" aria-controls="gap-panel"><label for="gap">C · Retailer</label>
+
+<div class="panel" id="bank-panel">
+<h3>A · The manufacturer moved payments to its bank</h3>
+<div class="evidence">
+<div><strong>BillPay payments</strong>Zero in the last 30 days</div>
+<div><strong>Bills coming due</strong>Supplier invoices every month</div>
+<div><strong>What Clara sees</strong>The accounting system shows recent invoices were paid outside BillPay.</div>
+</div>
+<p><strong>Decision.</strong> Investigate why the team switched. If they spent hours linking bulk transfers to invoices, test whether automatic matching would win back a share of their supplier payments.</p>
+</div>
+
+<div class="panel" id="cycle-panel">
+<h3>B · The workshop pays every other month</h3>
+<div class="evidence">
+<div><strong>BillPay payments</strong>Zero in the last 30 days</div>
+<div><strong>Bills coming due</strong>The next scheduled payment is in July.</div>
+<div><strong>What Clara sees</strong>The workshop paid its May contribution through BillPay and had no covered bill due in June.</div>
+</div>
+<p><strong>Decision.</strong> Judge retention when the next payment is due. The quiet month fits this customer’s regular schedule.</p>
+</div>
+
+<div class="panel" id="gap-panel">
+<h3>C · Clara lost visibility into the retailer’s bills</h3>
+<div class="evidence">
+<div><strong>BillPay payments</strong>Zero in the last 30 days</div>
+<div><strong>Bills coming due</strong>Unknown</div>
+<div><strong>What Clara sees</strong>The invoice connection stopped working, so the recent bill history is incomplete.</div>
+</div>
+<p><strong>Decision.</strong> Keep the diagnosis open. Recover visibility before estimating how much supplier spend Clara lost.</p>
+</div>
+</fieldset>
+</section>
+
+<section>
+<h2>What should Clara invest in?</h2>
+<div class="options">
+<article><h3>Make reconciliation easier</h3><p>If recurring customers leave because bulk payments create extra work, test carrying the invoice ID through the payment workflow.</p></article>
+<article><h3>Test a price offer</h3><p>If customers leave when the financing promotion ends, test whether a targeted discount creates enough repeat business to pay for itself. The old offer waived the financing fee. The MXN 9 transfer fee still applied.</p></article>
+<article><h3>Pilot collections</h3><p>Help companies receive money from their customers in Clara, then use it to pay suppliers. Compare that opportunity with the retention investment using incremental contribution in pesos.</p></article>
+</div>
+<p style="margin-top:14px"><strong>Incremental contribution</strong> is the extra revenue Clara keeps after variable costs, compared with what would have happened anyway. Compare both investments over the same period and show what each costs to build.</p>
+</section>
+<section>
+<h2>What is the business case for the review tool?</h2>
+<p><strong>Help Clara spend its retention budget where it can recover the most contribution.</strong> The tool shows which quiet accounts still have bills, which paid outside BillPay, and which settled bulk payments still lack an invoice link.</p>
+<ul>
+<li><strong>Customer Success</strong> prioritizes accounts with evidence of lost payment activity and can track how long each review takes.</li>
+<li><strong>Product</strong> uses matching evidence to recruit accounts for a pilot, then compares BillPay usage and incremental contribution with a comparable group.</li>
+<li><strong>Finance</strong> compares the expected contribution with the cost of the tool and the intervention, using the same time horizon for the collections pilot.</li>
+</ul>
+<p><strong>Illustrative break-even.</strong> If the tool and pilot cost MXN 100,000 combined, and each account recovered because of the pilot adds MXN 5,000 in contribution over six months, Clara needs <strong>20 incremental recovered accounts</strong> to break even. The case data can help size the eligible group. The pilot estimates how many accounts the intervention can actually recover.</p>
+</section>
+<section>
+<h2>Try explaining it back</h2>
+<p>Two companies show zero BillPay payments this month. One paid its invoices through its bank. The other had no bills due. Which company would you investigate for lost BillPay usage, and why?</p>
+<details><summary>Reveal the answer</summary><p>Start with the company that paid through its bank. It had payment demand that Clara might recapture. Next, find out whether price, reconciliation work, or an existing bank workflow drove the choice. Each explanation points to a different investment.</p></details>
+</section>
+<section id="retention-panel" aria-labelledby="clara-funnel-heading">
+<div id="clara-retention-funnel">
+<style>
+#clara-retention-funnel figure{margin:0}
+#clara-retention-funnel ol{list-style:none;padding:0;display:grid;gap:.85rem}
+#clara-retention-funnel .stage{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+#clara-retention-funnel .track{display:flex;justify-content:center;background:var(--muted);margin-top:.25rem}
+#clara-retention-funnel .mark{height:1.25rem;background:var(--viz-series-1,var(--primary));width:var(--share)}
+#clara-retention-funnel .branch{padding-inline-start:1.3rem;margin:.4rem 0}
+</style>
+<figure aria-labelledby="clara-funnel-heading">
+<h2 id="clara-funnel-heading">BillPay retention funnel</h2>
+<ol>
+<li><div class="stage"><span>Companies in the dataset</span><strong>1,200</strong></div><div class="track" aria-hidden="true"><div class="mark" style="--share:100%"></div></div></li>
+<li><div class="stage"><span>At least about six months of BillPay history<br><small>First successful payment before January 8, 2026</small></span><strong>900 · 75% of all companies</strong></div><div class="track" aria-hidden="true"><div class="mark" style="--share:75%"></div></div></li>
+<li><div class="stage"><span>No successful BillPay payment in the last 30 days</span><strong>454 · 50.4% of these 900 companies</strong></div><div class="track" aria-hidden="true"><div class="mark" style="--share:37.8333%"></div></div></li>
+<li><div class="stage"><span>Met lapse criteria and paid bills elsewhere</span><strong>240 · 26.7% of these 900 companies</strong></div><div class="track" aria-hidden="true"><div class="mark" style="--share:20%"></div></div></li>
+</ol>
+<h3>The other 214 companies with no payment in 30 days</h3>
+<ul class="branch">
+<li><strong>94</strong> paid through BillPay earlier in the broader activity window</li>
+<li><strong>90</strong> had bills due in fewer than two months of April–June</li>
+<li><strong>30</strong> had incomplete obligation coverage</li>
+</ul>
+</figure>
+</div>
+
+<p><small>The 30-day window is June 6 through July 5, 2026. All 240 customers who met the lapse criteria had at least one April–June bill recorded as paid outside BillPay. Bar widths are measured against all 1,200 companies.</small></p>
+<div class="segment-focus" aria-labelledby="segment-heading">
+  <h2 id="segment-heading">Which companies should Clara focus on?</h2>
+  <p><strong>Start with lapsed companies that have 51–250 employees and previously used bulk payments.</strong> This size band accounts for 58% of the documented April–June bills paid outside BillPay among lapsed companies.</p>
+  <div class="segment-table" role="region" aria-label="Lapsed companies by size" tabindex="0">
+    <table aria-labelledby="segment-heading">
+      <thead><tr><th scope="col">Company size</th><th scope="col">Lapsed companies</th><th scope="col">April–June bills paid outside BillPay</th><th scope="col">Previously used bulk payments</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">1–10 employees</th><td>52</td><td>MXN 12.7M</td><td>0</td></tr>
+        <tr><th scope="row">11–50 employees</th><td>84</td><td>MXN 56.8M</td><td>13</td></tr>
+        <tr class="priority"><th scope="row">51–250 employees</th><td>82</td><td>MXN 165.1M</td><td>63</td></tr>
+        <tr><th scope="row">251+ employees</th><td>22</td><td>MXN 51.6M</td><td>20</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><strong>Investigate 40 companies first.</strong> Of the 63 that used bulk payments in the 51–250 band, 40 had at least one bulk payment with no automatic invoice match. The MXN 165.1M covers all 82 lapsed companies in this size band. The 40-company shortlist had MXN 94.0M in bills paid elsewhere.</p>
+  <p><strong>What to test next.</strong> Compare these companies with similar bulk users that stayed active. Check whether missing automatic matches became more common before usage fell, accounting for payment volume and promo expiry.</p>
+</div>
+</section>
+</div>
+<section id="decision-panel" role="tabpanel" aria-labelledby="decision-tab" hidden>
+<p class="muted">To the Global Product Director · BillPay Mexico · Two-quarter decision</p>
+<h2>Run a retention experiment before funding a larger build</h2>
+<p><a href="billpay-app/output/index.html" data-app="index.html">Open the retention investigation app</a></p>
+<p><strong>I recommend Option F, measurement and a retention experiment.</strong> Annex 7 lists 8 engineer-weeks, 1 designer-week, 10 Customer Success hours, and MXN 40,000 in external spend. At Clara’s rate of MXN 28,000 per engineer-week, the comparable cost is <strong>MXN 264,000</strong>. Most of the retention chart is now explained, and the part that is explained is not a product failure. What is left is one mechanism I can describe but have not measured, and MXN 264k buys that measurement before we commit 24 to 32 engineer-weeks to a build.</p>
+
+<h3>What is happening</h3>
+<p><strong>1. The month-five cliff is our own entry offer expiring at day 120.</strong> The FIN0_120 offer ran for companies activated September to December 2025 and waived the financing fee for 120 days. Those four cohorts carry 68–75% offer penetration. The eight cohorts before them and the five after them carry none. The cliff appears in all four and in none of the thirteen, at the same tenure, in the dashboard’s own numbers. The January 2026 cohort — the first one activated after Finance paused the offer — holds <strong>84.4%</strong> at period 5 against December’s 47.7%.</p>
+<div class="segment-table" role="region" aria-label="Dashboard retention by activation cohort and tenure period" tabindex="0">
+  <table>
+    <caption class="muted" style="caption-side:bottom;text-align:left;padding-top:8px">Retention % from <code>dashboard_snapshot.csv</code>. Period 5 is days 120–149 after activation — the first window after the offer ends. Offer cohorts are highlighted.</caption>
+    <thead><tr><th scope="col">Activation cohort</th><th scope="col">Offer</th><th scope="col">P3</th><th scope="col">P4</th><th scope="col">P5</th><th scope="col">P6</th><th scope="col">P7</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">2025-01 … 2025-08 (8 cohorts)</th><td>0%</td><td>74–88</td><td>68–84</td><td>67–86</td><td>63–84</td><td>73–82</td></tr>
+      <tr class="priority"><th scope="row">2025-09</th><td>73%</td><td>89.9</td><td>82.6</td><td>68.8</td><td>69.7</td><td>55.0</td></tr>
+      <tr class="priority"><th scope="row">2025-10</th><td>75%</td><td>88.0</td><td>89.1</td><td>59.8</td><td>63.0</td><td>48.9</td></tr>
+      <tr class="priority"><th scope="row">2025-11</th><td>70%</td><td>85.2</td><td>81.5</td><td>50.0</td><td>47.2</td><td>38.0</td></tr>
+      <tr class="priority"><th scope="row">2025-12</th><td>68%</td><td>92.8</td><td>82.0</td><td>47.7</td><td>49.5</td><td>—</td></tr>
+      <tr><th scope="row">2026-01</th><td>0%</td><td>84.4</td><td>87.5</td><td>84.4</td><td>—</td><td>—</td></tr>
+      <tr><th scope="row">2026-02 … 2026-03</th><td>0%</td><td>81–85</td><td>78.9</td><td>—</td><td>—</td><td>—</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>The pre-offer cohorts also sawtooth, odd periods above even ones, which is the bimonthly RCV and INFONAVIT cycle showing through a 30-day window. Part of what the chart reads as decay is the measurement cadence.</p>
+<p><strong>2. The dashboard overstates churn by 89%.</strong> Of the 900 companies with at least six months of history, it calls 454 inactive. Ninety had a bill due in fewer than two of April, May and June. Thirty had at least one day in that quarter without complete invoice coverage. Ninety-four had settled a BillPay payment earlier in the window. <strong>240 are genuine lapses</strong> — 47% of what the chart counts as churn is measurement. All twelve Annex 3 interviews land in the state this rule set assigns them without being used to build it: the lost SAT connection in <a href="billpay-app/output/index.html?company=CMP-10019" data-app="index.html?company=CMP-10019">E12</a> as <code>INSUFFICIENT_DATA</code>, the construction and school cycles in <a href="billpay-app/output/index.html?company=CMP-10392" data-app="index.html?company=CMP-10392">E10</a> and <a href="billpay-app/output/index.html?company=CMP-10701" data-app="index.html?company=CMP-10701">E11</a> as <code>NOT_DUE</code>, and <a href="billpay-app/output/index.html?company=CMP-10088" data-app="index.html?company=CMP-10088">E06</a> — still paying, close got harder, linking by hand — as <code>ACTIVE</code> with the highest unmatched share of the twelve at 0.238. Each one opens the account in the app.</p>
+<p><strong>3. What remains is share of wallet, not retention.</strong> The 540 active companies paid <strong>MXN 238.8M</strong> of April–June bills outside BillPay, at a median BillPay share of 73.7%. The 240 lapsed companies sit at 0.3%, which is abandonment rather than decay, so win-back is the harder and smaller half. The retained base leaks nearly as much as the churned base and does not have to be re-sold.</p>
+
+<h3>What it is worth</h3>
+<p>Contribution was <strong>MXN 7.79M</strong> in April–June. In the same quarter <strong>MXN 647.9M</strong> of eligible bills were paid outside BillPay, and settled BillPay volume returns 0.93% in contribution. That gives one unit for every option on the table: <strong>a percentage point of BillPay share on currently-outside spend is worth about MXN 60k of contribution per quarter.</strong> Option F costs 4.4 of those points once, or 2.2 points sustained across the two quarters.</p>
+
+<h3>What I have ruled out</h3>
+<ul>
+  <li><strong>Price.</strong> 99.2% of April–June revenue was the financing fee: MXN 10.43M against MXN 0.08M in SPEI fees. On the average settled payment of MXN 94,354, the MXN 9 is 0.01% of the amount while financing nets 1.5%. Option D’s MXN 240k discount budget is roughly three quarters of every SPEI fee Clara charged all 1,200 companies. Fintech A’s free transfers are not what we are losing to; no financing and no invoice inbox is what they cannot answer.</li>
+  <li><strong>Bringing the offer back.</strong> The 300 FIN0_120 companies average MXN 3,241 of lifetime contribution and 45% have lapsed. Companies activated in the same September–December window without it average MXN 23,528 and 18% lapsed. Clara forgave about MXN 10,667 per offer company — more than three times what the average one has ever contributed. The offer bought the cohort that produced the chart we are being asked to fix.</li>
+  <li><strong>Option E.</strong> MXN 512k to add MXN 0.50 to each of 8,898 settled payments a quarter, which makes contribution about MXN 4.4k per quarter worse. Provider A’s same-day detail would only make an existing next-day link arrive a day earlier.</li>
+</ul>
+
+<h3>What the data cannot tell me</h3>
+<p><strong>Whether matching friction causes the switch.</strong> Comparing bulk users with and without repeated auto-match gaps, BillPay share declines at similar rates. Friction is a mechanism I can describe, not one I have measured, and that single gap is what Option F exists to close. <strong>The offer cohorts cannot be separated from channel</strong>, because accountant-referred companies were excluded from eligibility by design and are the only same-tenure comparison available, so the 3,241-against-23,528 gap is directional. <strong>The exit survey is not a price finding</strong>: 58 anonymous answers from 774 sends to 521 companies, self-selected, with 240 companies surveyed more than once. <strong>Matching time exists only for the 417 companies</strong> that consented to analytics — 30,711 minutes across 315 of them in April–June, about 97 minutes each per quarter, which is the customer-side cost of this problem measured on a quarter of the base. <strong>Due dates are partly inferred</strong> from the payment terms written on the invoice, since the CFDI carries no structured due date, so <code>NOT_DUE</code> rests on Clara’s record of what was owed rather than the customer’s.</p>
+<p class="muted"><strong>Assumptions.</strong> I took the Annex 1 rule order literally and resolved the open cases as follows: a company with no coverage record at all counts as incomplete; the 30-day activity window is June 6 to July 5, 2026; allocations and settlements recorded in July are used as the packet presents them; contribution is the recorded <code>contribution_mxn</code>, not recomputed from prices. The 0.93% yield is April–June contribution over settled BillPay volume and assumes recovered spend is financed at the same 62.6% rate as today. Recovery shares in the comparison below are stated, not measured. Product context from Clara’s public release notes is kept out of the financial analysis, which uses only the packet.</p>
+
+<h3>The bet, and what it costs against capacity</h3>
+<p>Option F is 8 of the 36 engineer-weeks available in Quarter 1 and 8 of the 72 across two quarters, against 24 already committed to maintenance. <strong>I am deliberately leaving the rest uncommitted.</strong> The Q1 read is what tells us whether it belongs to Option A’s matching build, to share-of-wallet work inside the active base, or somewhere else — and committing it now is precisely the decision this memo exists to defer. If the experiment reads early, Option A stage 1 is 12 engineer-weeks and fits inside the Quarter 2 cap.</p>
+
+<h3>Retention against collections, on the same measure</h3>
+<p>Six-month incremental contribution — additional revenue less variable cost against a comparison group — for both.</p>
+<div class="financial-cards">
+  <article class="financial-card financial-card-priority">
+    <h4>F · Retention experiment</h4>
+    <p class="financial-cost"><strong>MXN 264k</strong> <span>comparable cost · pays back at 2.2 points of share</span></p>
+    <ul>
+      <li>The 40 lapsed bulk users in the 51–250 band paid <strong>MXN 94.0M</strong> elsewhere last quarter. Recovering a quarter of it returns about <strong>MXN 219k per quarter</strong> at 0.93%.</li>
+      <li>The 19 recent payers whose outside share rose every month generated <strong>MXN 484,480</strong> in April–June contribution and are the treatment group that does not need re-selling.</li>
+      <li>Mechanism and headroom: <code>BULK_FILE</code> auto-matches 80.5% of 2,723 payments; the new <code>BULK_FILE_V2</code> template, which carries the invoice UUID, auto-matches 98.7% — on 76 self-selected payments. Roughly 18 points of headroom, as a signal to test rather than a result. <a href="billpay-app/output/index.html?company=CMP-10041" data-app="index.html?company=CMP-10041">CMP-10041 is the worked example</a>: 18 bills paid elsewhere and three settled bulk transfers still unlinked.</li>
+    </ul>
+  </article>
+  <article class="financial-card">
+    <h4>C · Collections pilot</h4>
+    <p class="financial-cost"><strong>MXN 598k</strong> <span>comparable cost · does not clear in two quarters</span></p>
+    <ul>
+      <li>MXN 9M a month of supplier payments through BillPay today returns about <strong>MXN 84k a month</strong> at 0.93%, because 62.6% of volume is financed.</li>
+      <li>Funded by collections instead of the credit line, the same volume returns the SPEI fee net of provider cost — about <strong>MXN 550 a month</strong>.</li>
+      <li>The 0.3% collection fee returns <strong>MXN 27k a month</strong>, under a third of what it displaces. <strong>C is accretive only if that MXN 9M is volume Clara does not have today.</strong></li>
+    </ul>
+  </article>
+</div>
+<p>On the packet’s own numbers C cannot clear MXN 598k in six months under any assumption I can support, and it carries a 6–10 week Lending dependency before collections can repay the line at all. That is an argument for revisiting it as a strategic wedge on a longer horizon with a priced fee a customer has accepted, not for funding it as a two-quarter contribution bet. F is the cheaper option and the only one that resolves the question both of them depend on.</p>
+
+<h3>Who buys it, who uses it, and why not the bank</h3>
+<p>The controller or finance director at 51–250 employees buys; the accounts payable analyst casts the renewal vote in the week of month-end close, which is why the close is where we have to win. The bank’s portal moves money free and cannot say which invoice a transfer paid. The ERP’s payables module reconciles and cannot move money. Software B runs the invoice inbox for MXN 3,900 per company per month and still cannot move money. Fintech A moves money free with no financing and no inbox. <strong>Clara is the only one that moves the money, holds the invoice and lends against it</strong> — and at a MXN 94,354 average payment, the MXN 9 is not what the decision turns on. Paying later with the invoice already attached is the wedge; a close that reconciles itself is how we keep it. Annex 6’s survey of 300 finance leads agrees on the order: 39% rank reconciling without extra work, 31% rank paying later. For the 1–10 band the owner decides and an external firm often pays the suppliers, which is why that segment lapses quietly and is not where this bet goes.</p>
+
+<section class="investment-visual" aria-labelledby="investment-visual-heading">
+  <h3 id="investment-visual-heading">How much time and money does each option need?</h3>
+  <div class="investment-charts">
+    <figure>
+      <figcaption><strong>Engineering effort</strong><small>Scale ends at the 36 engineer-weeks available per quarter.</small></figcaption>
+      <div class="investment-row"><span>A · Invoice matching</span><strong>24 weeks</strong><div class="investment-track" aria-hidden="true"><i style="width:66.66666666666666%"></i></div></div>
+<div class="investment-row"><span>B · Accounting integration</span><strong>32 weeks</strong><div class="investment-track" aria-hidden="true"><i style="width:88.88888888888889%"></i></div></div>
+<div class="investment-row"><span>C · Collections</span><strong>16 weeks</strong><div class="investment-track" aria-hidden="true"><i style="width:44.44444444444444%"></i></div></div>
+<div class="investment-row"><span>D · Price and win-back</span><strong>8 weeks</strong><div class="investment-track" aria-hidden="true"><i style="width:22.22222222222222%"></i></div></div>
+<div class="investment-row"><span>E · Provider migration</span><strong>14 weeks</strong><div class="investment-track" aria-hidden="true"><i style="width:38.88888888888889%"></i></div></div>
+<div class="investment-row recommended"><span>F · Retention experiment</span><strong>8 weeks</strong><div class="investment-track" aria-hidden="true"><i style="width:22.22222222222222%"></i></div></div>
+    </figure>
+    <figure>
+      <figcaption><strong>Comparable cost</strong><small>Engineering time valued at MXN 28k per week, plus external spending.</small></figcaption>
+      <div class="investment-row"><span>A · Invoice matching</span><strong>MXN 852k</strong><div class="investment-track" aria-hidden="true"><i style="width:58.13148788927336%"></i><b style="width:15.570934256055363%"></b></div></div>
+<div class="investment-row"><span>B · Accounting integration</span><strong>MXN 1.156M</strong><div class="investment-track" aria-hidden="true"><i style="width:77.50865051903114%"></i><b style="width:22.491349480968857%"></b></div></div>
+<div class="investment-row"><span>C · Collections</span><strong>MXN 598k</strong><div class="investment-track" aria-hidden="true"><i style="width:38.75432525951557%"></i><b style="width:12.975778546712801%"></b></div></div>
+<div class="investment-row"><span>D · Price and win-back</span><strong>MXN 464k</strong><div class="investment-track" aria-hidden="true"><i style="width:19.377162629757784%"></i><b style="width:20.761245674740483%"></b></div></div>
+<div class="investment-row"><span>E · Provider migration</span><strong>MXN 512k</strong><div class="investment-track" aria-hidden="true"><i style="width:33.910034602076124%"></i><b style="width:10.380622837370241%"></b></div></div>
+<div class="investment-row recommended"><span>F · Retention experiment</span><strong>MXN 264k</strong><div class="investment-track" aria-hidden="true"><i style="width:19.377162629757784%"></i><b style="width:3.4602076124567476%"></b></div></div>
+      <div class="investment-legend"><span>Engineering time</span><span>External spending</span></div>
+    </figure>
+  </div>
+  <h3>Proposed two-quarter timeline</h3>
+  <ol class="investment-timeline">
+    <li><strong>Quarter 1 · Run the test</strong><p>Set up the retention view and measurement for Option F, then test one change against a comparison group.</p></li>
+    <li><strong>End of Quarter 1 · Review the evidence</strong><p>Check whether the workflow reduces manual work and increases BillPay usage and contribution.</p></li>
+    <li><strong>Quarter 2 · Expand only if the results justify it</strong><p>Compare measured contribution with the cost and use the result to assess any larger build.</p></li>
+  </ol>
+  <p class="muted">Two options have external calendar dependencies. Vendor certification for B takes 8–12 weeks. The credit-policy change for C takes an estimated 6–10 weeks.</p>
+</section>
+<details class="option-comparison">
+  <summary>Compare all six options by timing and cost</summary>
+  <p>Engineer-weeks measure effort. Calendar timing depends on sequencing, staffing, and any external dependency. Comparable cost values engineering at MXN 28,000 per engineer-week plus external spend.</p>
+  <div class="segment-table" role="region" aria-label="Annex 7 options by timing and cost" tabindex="0">
+    <table class="option-table">
+      <thead><tr><th scope="col">Option</th><th scope="col">Engineer-weeks</th><th scope="col">Timing or dependency</th><th scope="col">External spend</th><th scope="col">Comparable cost</th><th scope="col">Decision</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">A · Link payments to invoices</th><td>24</td><td>Two stages of 12 engineer-weeks. Stage 1 can use Provider A’s existing next-day detail. Stage 2 adds payments covering several invoices or part of one.</td><td>MXN 180k</td><td>MXN 852k</td><td>Defer the full build. The strongest candidate once F reads: BULK_FILE_V2 already auto-matches 98.7% against 80.5%, but on 76 self-selected payments, and share decline does not separate by match gap. Stage 1 alone is 12 engineer-weeks plus about half the external spend, MXN 426k, needing 7.1 points of share in a quarter or 3.6 sustained across two.</td></tr>
+        <tr><th scope="row">B · Integrate one desktop accounting system</th><td>32</td><td>Vendor certification takes 8–12 calendar weeks. The integration covers one accounting software family.</td><td>MXN 260k</td><td>MXN 1.156M</td><td>Defer. Most expensive option, reaches 41% of mature high-volume companies, and E02 is the only interview that names the ERP gap as the reason it left. Revisit if it recurs among high-contribution accounts.</td></tr>
+        <tr><th scope="row">C · Pilot collections</th><td>16</td><td>Volume target by the end of Quarter 2. Using collected funds to repay the credit line requires a policy change estimated at 6–10 weeks. Own-funds payments can be piloted without it.</td><td>MXN 150k</td><td>MXN 598k</td><td>Defer. The 0.3% fee returns MXN 27k a month against about MXN 84k of financing margin the same volume earns today, so it is accretive only on genuinely new volume. Cannot clear MXN 598k in six months on packet numbers.</td></tr>
+        <tr><th scope="row">D · Price and win-back</th><td>8</td><td>Annex 7 specifies 8 engineer-weeks and gives no separate calendar dependency.</td><td>MXN 240k</td><td>MXN 464k</td><td>Defer the broad offer — on the evidence, do not bring it back. The offer cohort averages MXN 3,241 of lifetime contribution against MXN 10,667 forgiven each, and the month-five cliff is its expiry. The MXN 240k discount budget is three quarters of all SPEI fee revenue.</td></tr>
+        <tr><th scope="row">E · Move own-funds payments to Provider B</th><td>14</td><td>Requires a new contract from each customer. In the prior test, five of nine signed within three weeks.</td><td>MXN 120k</td><td>MXN 512k</td><td>Defer. MXN 512k to make contribution about MXN 4.4k per quarter worse at current volume, for a day of latency on a link Provider A already delivers.</td></tr>
+        <tr><th scope="row">F · Measure retention and run an experiment</th><td>8</td><td>Use a comparison group and measure one change over the pilot window.</td><td>MXN 40k</td><td>MXN 264k</td><td>Recommend funding this option first. Cheapest option, and the only one that resolves the single causal question the other five depend on.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><small>The squad has 72 engineer-weeks available across two quarters, up to 36 per quarter, with 24 of the 96 total already committed to maintenance. The cost comparison excludes designer and Customer Success time. Payback is stated against MXN 60k of contribution per quarter per point of BillPay share on the MXN 647.9M of April–June bills paid outside BillPay.</small></p>
+</details>
+
+<h3>Approve now, and what would change my mind</h3>
+<p>Assign treatment and comparison groups separately among the 19 recent payers and the 40 lapsed bulk users, since one is a share problem and the other is a win-back problem and they will not move at the same rate. Measure manual-link rate first, then <code>billpay_share_3m</code>, then incremental contribution against the comparison group. These are the triggers I am committing to in advance, read at 90 days:</p>
+<ul>
+  <li><strong>Fund Option A stage 1</strong> if treatment lifts <code>billpay_share_3m</code> by 8 points or more over comparison. Stage 1 is 12 engineer-weeks and fits the Quarter 2 cap.</li>
+  <li><strong>Drop the matching thesis below 3 points</strong>, even if the manual-link rate falls — that result would mean the friction is real and does not drive where the customer pays, and the budget should move to the active base’s 73.7% median share instead.</li>
+  <li><strong>Reopen D</strong> only for a cohort matched on tenure <em>and</em> channel that repays its own discount. The current comparison cannot separate the two.</li>
+  <li><strong>Reopen C</strong> when Lending’s policy change ships and one customer has accepted a priced collection fee, so the 0.3% stops being an assumption.</li>
+  <li><strong>Do not plan around Provider A’s six-week commitment.</strong> It has slipped two previous commitments by four and nine weeks, and Stage 1’s retry runs on the next-day file it already sends.</li>
+</ul>
+<p>If the experiment cannot be instrumented inside Quarter 1, the smaller version is the retention view and the match-rate measure without the comparison group. That gives up causal attribution and keeps the population sizing, and I would say so rather than report a lift I cannot defend.</p>
+</section>
+<footer>
+<small>Based on the Clara Product Lead case, Payments Mexico, and <a href="https://www.clara.com/es-mx/product-releases/bill-pay">Clara’s Bill Pay release notes</a>. The companies above are examples created for this walkthrough. We’ll use the case CSVs to measure how common each pattern is.</small></footer>
+</main>
+<script>
+/* Cross-site links. The memo and the app can live in different places. Either
+   edit APP_BASE below, or open this page once with ?app=<url of the app folder>
+   and this tab remembers it. The default keeps the repo layout working offline. */
+const APP_BASE = 'billpay-app/output/';
+
+(() => {
+  const safe = value => {
+    value = (value ?? '').trim();
+    if (!value) return null;
+    try {
+      const url = new URL(value, location.href);
+      return ['http:', 'https:', 'file:'].includes(url.protocol) ? url.href : null;
+    } catch { return null; }
+  };
+  const store = 'billpay-app-base';
+  let supplied = safe(new URLSearchParams(location.search).get('app'));
+  if (supplied) { try { sessionStorage.setItem(store, supplied); } catch {} }
+  else { try { supplied = safe(sessionStorage.getItem(store)); } catch {} }
+  let root = supplied ?? APP_BASE;
+  if (!/\/$|\.html?$/i.test(root)) root += '/';
+  const base = new URL(root, location.href);
+  const here = location.href.split(/[?#]/)[0];
+  for (const link of document.querySelectorAll('[data-app]')) {
+    try {
+      const url = new URL(link.dataset.app, base);
+      if (supplied) url.searchParams.set('memo', here);
+      link.href = url.href;
+    } catch { /* keep the relative href written in the markup */ }
+  }
+})();
+
+const tabList = document.querySelector('.tabs');
+const tabs = Array.from(tabList.querySelectorAll('[role="tab"]'));
+
+function selectTab(selectedTab, {focus = true, hash = true} = {}) {
+  for (const tab of tabs) {
+    const selected = tab === selectedTab;
+    tab.setAttribute('aria-selected', selected);
+    tab.tabIndex = selected ? 0 : -1;
+    document.getElementById(tab.getAttribute('aria-controls')).hidden = !selected;
+  }
+  if (focus) selectedTab.focus();
+  if (hash) {
+    try { history.replaceState(null, '', '#' + selectedTab.id.replace(/-tab$/, '')); } catch {}
+  }
+}
+
+for (const tab of tabs) {
+  tab.addEventListener('click', () => selectTab(tab));
+}
+
+tabList.addEventListener('keydown', (event) => {
+  const index = tabs.indexOf(event.target);
+  const keyTargets = {
+    ArrowLeft: tabs[(index + tabs.length - 1) % tabs.length],
+    ArrowRight: tabs[(index + 1) % tabs.length],
+    Home: tabs[0],
+    End: tabs[tabs.length - 1]
+  };
+  if (!Object.hasOwn(keyTargets, event.key)) return;
+  event.preventDefault();
+  selectTab(keyTargets[event.key]);
+});
+
+/* #walkthrough and #decision open the matching tab, so the app can link straight
+   to the memo instead of landing on the first tab. #retention stays valid as an
+   alias: the funnel now lives inside the walkthrough, so open that tab and
+   scroll to it. */
+const SECTION_ALIASES = {retention: ['walkthrough', 'retention-panel']};
+
+function openFromHash(focus) {
+  const name = location.hash.replace(/^#/, '');
+  const [tabName, scrollTo] = SECTION_ALIASES[name] ?? [name, null];
+  const tab = tabs.find(item => item.id === tabName + '-tab');
+  if (!tab) return;
+  selectTab(tab, {focus: focus && !scrollTo, hash: false});
+  const target = scrollTo && document.getElementById(scrollTo);
+  if (target) target.scrollIntoView({block: 'start'});
+}
+openFromHash(false);
+addEventListener('hashchange', () => openFromHash(true));
+</script>
+</body>
+</html>
