@@ -1,4 +1,4 @@
-# Clara — Product Lead case, Payments Mexico
+# Billpay SPEI, Payments Mexico
 
 **The dashboard says BillPay retention falls at month five and half of our older customers
 are inactive. Most of that is not churn, and the part that is, is not about price.**
