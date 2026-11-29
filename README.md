@@ -9,13 +9,13 @@ are inactive. Most of that is not churn, and the part that is, is not about pric
 
 | | | |
 |---|---|---|
-| 📄 **Decision memo** | What is happening, what it is worth, and the two-quarter bet | **[Open the memo →](https://claude.ai/artifact/25dDdeko6BvNnFHFJUgKhz)** |
-| 🔎 **Retention app** | The tool a CS or Product reviewer uses to work a flagged account | **[Open the app →](https://claude.ai/artifact/VtFv7QJ7ceCnjS3MEuiYoj)** |
+| 📄 **Decision memo** | What is happening, what it is worth, and the two-quarter bet | **[Open the memo →](https://christoferarceg-source.github.io/clara-billpay-case/)** |
+| 🔎 **Retention app** | The tool a CS or Product reviewer uses to work a flagged account | **[Open the app →](https://christoferarceg-source.github.io/clara-billpay-case/billpay-app/output/index.html)** |
 
 They link to each other, so you can start from either one.
 
-> **Access.** Both links are private. If you get a permission error, ask Christofer to
-> share them — on each page, **Share** → add your email.
+Served by GitHub Pages from this repository, so anyone with the link can open them — no
+sign-in, no install. Everything runs in the browser; nothing is sent anywhere.
 
 ### A five-minute tour
 
@@ -30,13 +30,13 @@ check the claim rather than take it.
 
 **In the app**, set *Companies to include* and press **Inactive companies**. Pick an
 account to see its bills, where they were actually paid, whether we still have invoice
-coverage, and the next step the evidence supports. [CMP-10041](https://claude.ai/artifact/VtFv7QJ7ceCnjS3MEuiYoj/index.html?company=CMP-10041)
+coverage, and the next step the evidence supports. [CMP-10041](https://christoferarceg-source.github.io/clara-billpay-case/billpay-app/output/index.html?company=CMP-10041)
 is the worked example: 18 bills paid outside BillPay and three settled bulk transfers
 still without an invoice link.
 
-> The hosted app cannot hand you files — CSV export buttons do nothing in this viewer.
-> [`company_review.csv`](https://claude.ai/artifact/VtFv7QJ7ceCnjS3MEuiYoj/company_review.csv)
-> is published alongside it, and everything exports normally when you run it locally.
+Every export works from the hosted site: the account outcomes, the proposed invoice links
+and the audit history all download as CSV. The five-column deliverable is there too —
+[`company_review.csv`](https://christoferarceg-source.github.io/clara-billpay-case/billpay-app/output/company_review.csv).
 
 ---
 
@@ -173,21 +173,39 @@ node review.mjs /path/to/data /path/to/output
 Then open `../billpay-explained.html` and `output/index.html`. Run it with no `data/`
 folder and it tells you what to do rather than throwing a stack trace.
 
-### Hosting the two pages separately
+### How the site is published
 
-Locally the pages find each other by relative path. Hosted apart, each side resolves the
-other through one constant — `APP_BASE` in `billpay-explained.html`, `MEMO_URL` in
-`retention.html` and `operator.html`. Either edit them, or pass the address once in the URL
-and the tab remembers it:
+GitHub Pages serves this repository from `main` at the root, so the published layout and
+the repository layout are the same one. The memo and the app find each other by the plain
+relative paths they already use — no deploy-specific URLs anywhere in the source.
+
+```
+/                                        -> opens the memo
+/billpay-explained.html                  the memo
+/billpay-app/output/index.html           the app
+/billpay-app/output/company_review.csv   the five-column deliverable
+```
+
+`billpay-app/output/` is committed for this reason. After changing anything in
+`retention.html`, `operator.html` or the pipeline, rebuild and push:
+
+```sh
+cd billpay-app && node review.mjs && cd ..
+git add billpay-app/output && git commit -m "Rebuild site" && git push
+```
+
+If you ever host the two pages in **different** places, each side can resolve the other
+through one constant — `APP_BASE` in `billpay-explained.html`, `MEMO_URL` in
+`retention.html` and `operator.html`. Either edit them, or pass the address once in the
+URL and the tab remembers it:
 
 ```
 .../billpay-explained.html?app=https://your-app-host/output/
 .../output/index.html?memo=https://your-memo-host/billpay-explained.html
 ```
 
-One side with an override passes its own address to the other, so a single link wires up
-the round trip. The published links above are exactly this, with the constants pointed at
-each other. Anything that is not `http`, `https` or `file` is rejected in favour of the
+The side holding an override passes its own address to the other, so one link wires up the
+round trip. Anything that is not `http`, `https` or `file` is rejected in favour of the
 relative default.
 
 ---
