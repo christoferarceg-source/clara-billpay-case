@@ -1,0 +1,633 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clara BillPay · Retention investigation</title>
+<style>
+:root{color-scheme:light;--ink:#172639;--muted:#506376;--line:#dce4eb;--teal:#096b63}
+*{box-sizing:border-box}body{margin:0;background:#f1f5f8;color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{width:min(1200px,calc(100% - 32px));margin:24px auto}header{background:#172a45;color:white;padding:22px 25px;border-radius:14px}header a{color:#dceafe}
+nav{display:flex;flex-wrap:wrap;gap:16px;align-items:center}nav strong{margin-right:auto}h1{font-size:clamp(1.8rem,5vw,3rem);letter-spacing:-.04em;margin:14px 0 0}h2,h3{margin:0 0 8px}p{margin:0 0 12px}
+.card{background:white;border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:14px}
+.controls{display:flex;flex-wrap:wrap;align-items:end;gap:10px}label{display:block;font-weight:650}
+button,select,input{font:inherit;min-height:42px;border-radius:7px;padding:7px 10px;border:1px solid #a4b6c7;background:white;color:inherit}button{cursor:pointer}
+.primary{background:var(--teal);border-color:var(--teal);color:white;font-weight:650}
+.muted,small{color:var(--muted)}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);white-space:nowrap}.decision{background:#e7f3ef;border-color:#c7dfd8}
+details{margin-top:12px}summary{cursor:pointer;font-weight:650}.account-search{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}.account-search input,.account-search select{width:100%}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px}[hidden]{display:none!important}
+.charts{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.bars{display:grid;gap:8px}
+.bar-row{display:grid;grid-template-columns:minmax(100px,1fr) minmax(75px,1fr) auto;align-items:center;gap:8px;width:100%;font-size:.9rem;text-align:left}
+.bar-track{display:block;background:#e8eef3;border-radius:4px;height:12px;overflow:hidden}
+.bar-fill{display:block;height:100%;background:#08766a}.bar-row:nth-child(5) .bar-fill{background:#365678}
+button.bar-row:hover{border-color:#086c64;background:#f2f9f7}
+@media(max-width:760px){.charts{grid-template-columns:1fr;gap:0}}
+.review-controls{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-top:12px}
+input[type=checkbox]{min-height:0;vertical-align:middle;margin-right:5px;accent-color:var(--teal)}
+.review-fields{display:grid;gap:10px;margin:12px 0}.review-fields > div{padding:10px 12px;background:#ffffffa8;border-radius:8px}
+.transfer-action{display:inline-block;font-weight:650;color:#086c64}
+#handoff-result{padding:8px 12px;background:#fff;border-radius:7px}
+.review-fields dt{font-weight:700}.review-fields dd{margin:4px 0 0}.review-fields dd p{margin:3px 0 0}
+#outcome-form{border-top:1px solid #c7dfd8;padding-top:12px;margin-bottom:10px}
+#outcome-form label[for=pilot-invite]{margin:10px 0}#outcome-status{margin:8px 0;color:var(--muted)}
+.chart-example:has(button:not([hidden])){margin-top:12px}
+.bill-chart{display:grid;gap:12px;margin-bottom:14px}
+.bill-stack{display:flex;height:13px;overflow:hidden;border-radius:4px;background:#e8eef3}
+.bill-key{display:flex;flex-wrap:wrap;gap:5px 12px;font-size:.85rem;color:var(--muted)}
+.bill-key span::before{content:"";display:inline-block;width:8px;height:8px;background:var(--key);margin-right:4px}
+#timeline-evidence h3{margin-top:12px}
+#customer-note{display:block;width:100%;min-height:76px;resize:vertical;font:inherit;padding:8px 10px;border:1px solid #a4b6c7;border-radius:7px;color:inherit;background:#fff}
+#saved-feedback{background:#fff;border-radius:8px;padding:12px;margin:12px 0}#saved-feedback-comment{white-space:pre-wrap;overflow-wrap:anywhere}
+#external-dialog{width:min(760px,calc(100% - 24px));max-height:90vh;padding:18px;border:1px solid var(--line);border-radius:12px;color:var(--ink)}
+#external-dialog::backdrop{background:#162639aa}
+.external-dialog-head{display:flex;justify-content:space-between;align-items:start;gap:12px}
+.external-pair{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;margin:12px 0}
+.external-record{background:#f2f7f6;padding:12px;border:1px solid var(--line);border-radius:8px}
+.external-record input{width:100%;margin:3px 0 8px}
+.external-join{display:grid;align-content:center;text-align:center;color:var(--teal)}
+.external-join span{font-size:1.5rem}
+@media(max-width:600px){.external-pair{grid-template-columns:1fr}.external-join span{transform:rotate(90deg)}}
+.visible-evidence{margin-top:12px}.visible-evidence h4{margin:0 0 6px;font-size:1rem}
+.inline-proposal{margin:10px 0 14px;padding:12px;border-left:4px solid var(--teal);background:#edf4f6;border-radius:7px}
+.inline-pair{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:stretch;gap:10px;margin-bottom:12px}
+.inline-card{padding:12px;background:white;border:1px solid #c7dcd9;border-radius:9px;overflow-wrap:anywhere}
+.inline-card h4{margin:0 0 8px;color:var(--muted);font-size:.9rem}
+.inline-card p{margin:3px 0;font-size:1.15rem;font-weight:700}
+.inline-card input{display:block;width:100%;margin:5px 0 8px}
+.inline-arrow{display:grid;align-content:center;justify-items:center;color:var(--teal);text-align:center}
+.inline-arrow span{font-size:1.5rem}
+.inline-actions{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:560px){.inline-pair{grid-template-columns:1fr}.inline-arrow span{transform:rotate(90deg)}}
+</style>
+</head>
+<body>
+<main>
+<header><nav aria-label="Workspace"><strong>Clara BillPay</strong><a href="../../billpay-explained.html#decision" data-memo="#decision">Decision memo ↗</a><a href="../../billpay-explained.html#retention" data-memo="#retention">Retention funnel ↗</a><a href="reconciliation.html">Bulk reconciliation</a><a href="company_review.csv" download>Download company review</a></nav>
+<h1>Retention investigation</h1><p>See which companies stopped paying through BillPay, what the records show, and what to ask next.</p></header>
+<section class="card" aria-labelledby="dashboard">
+<h2 id="dashboard">BillPay activity</h2>
+<p class="muted">Reporting date July 6, 2026 · Activity window June 6 through July 5</p>
+<div class="controls"><div><label for="population">Companies to include</label><select id="population"><option value="mature">Activated before January 8, 2026</option><option value="all">All companies</option></select></div>
+<button id="inactive" class="primary" type="button" aria-controls="accounts" aria-expanded="false">Inactive companies</button>
+<button id="all-accounts" type="button">Explore all companies</button>
+</div>
+</section>
+<div class="charts">
+<section class="card" aria-labelledby="cohort-title">
+<h2 id="cohort-title">How many companies keep paying?</h2>
+<p class="muted">Each row shows how many of the same companies made at least one completed BillPay payment in that 30-day window. Month 1 starts on each company’s first payment.</p>
+<div id="cohort-chart" class="bars"></div>
+</section>
+<section class="card" aria-labelledby="states-title">
+<h2 id="states-title">What do we know about inactive companies?</h2>
+<p class="muted">Select a bar to see those companies.</p>
+<div id="state-chart" class="bars"></div>
+<div class="chart-example"><button id="demo" type="button" hidden><span aria-hidden="true">🏭</span> Open manufacturer example</button></div>
+</section>
+</div>
+<section class="card" id="feedback-panel" aria-labelledby="feedback-title" hidden>
+<h2 id="feedback-title">Customer Success feedback</h2>
+<p id="feedback-summary" class="muted" role="status"></p>
+<div id="feedback-outcomes" class="bars"></div>
+</section>
+<section id="accounts" class="card" aria-labelledby="accounts-title" hidden>
+<h2 id="accounts-title">Inactive companies</h2>
+<p id="account-scope"></p>
+<div class="account-search"><div><label for="filter">Find by company reference</label><input id="filter" type="search" placeholder="CMP-…"></div><div><label for="case-category">Case category</label><select id="case-category"><option value="">All categories</option></select></div><div><label for="account">Company and case state</label><select id="account"></select></div></div>
+<div class="review-controls">
+<label for="follow-up"><input id="follow-up" type="checkbox"> Only show companies with bills due in at least two months, payments elsewhere, and complete invoice records</label>
+<button id="export-outcomes" type="button" disabled>Download customer outcomes</button>
+</div>
+<p id="count" role="status"></p>
+</section>
+<div id="review" hidden>
+<section class="card decision" id="cs-review" aria-labelledby="cs-heading">
+<h2 id="cs-heading" tabindex="-1">Customer Success account review</h2><p id="handoff-result" role="status" hidden></p>
+<section class="card" id="reconciliation-progress" aria-labelledby="progress-heading">
+<h3 id="progress-heading">Reconciliation progress</h3>
+<p id="reconciliation-progress-summary"></p>
+<p id="reconciliation-progress-status" role="status"></p>
+<button id="finish-reconciliation" type="button">Finish review</button>
+<button id="reopen-reconciliation" type="button" hidden>Reopen review</button>
+</section>
+<dl class="review-fields">
+<div><dt>What we observed</dt><dd><p id="observations"></p>
+<div id="timeline-evidence" class="visible-evidence"><h4>Monthly bill and payment details</h4>
+<h3>Where bills were paid</h3><div id="bill-chart" class="bill-chart"></div>
+<p id="status"></p><p id="metrics" class="muted"></p>
+
+<p class="muted">The chart uses bill due dates. The table uses the dates BillPay transfers were created.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Monthly bill and payment evidence"><table>
+<thead><tr><th scope="col">Month</th><th scope="col">Coverage days</th><th scope="col">Rejected transfers</th><th scope="col">Settled transfers</th><th scope="col">No invoice link</th><th scope="col">Linked manually</th></tr></thead><tbody id="timeline"></tbody>
+</table></div>
+<div id="coverage-detail" class="visible-evidence"><h4>Days with missing or incomplete invoice records</h4><p id="coverage"></p></div>
+</div>
+<p id="transfer-windows" class="muted"></p><div id="attention-transfers"></div><div id="manual-transfers" class="visible-evidence"><h4>Manually linked transfers</h4><ul id="manual-list"></ul></div></dd></div>
+<div id="external-review" hidden>
+<dt>Match invoices paid outside BillPay</dt><dd>
+<p id="external-count"></p>
+<p>These invoices are recorded as paid. Add the exact transfer reference using a payment export from the customer’s accounting system or bank. This helps verify how they paid. Ask separately why they chose that channel.</p>
+<div class="controls"><button id="external-template" type="button">Download invoice list for the customer</button><div><label for="external-file">Upload payment records (.csv)</label><input id="external-file" type="file" accept=".csv,text/csv"></div><button id="external-export" type="button" disabled>Download confirmed references</button></div>
+<button id="external-demo" type="button" hidden>Load 18 mock payments</button><p id="external-status" role="status"></p>
+<div id="external-invoices" class="visible-evidence"><h4>Invoices and transfer references</h4><div class="scroll"><table><thead><tr><th>Invoice</th><th>Supplier</th><th>Amount</th><th>Recorded paid</th><th>Evidence</th><th>Transfer reference</th><th>Review</th></tr></thead><tbody id="external-rows"></tbody></table></div></div>
+</dd></div>
+<div><dt>What to ask</dt><dd id="customer-question"></dd></div>
+<div><dt>Suggested next step</dt><dd><strong id="suggestion"></strong><p id="reason"></p></dd></div>
+</dl>
+<form id="outcome-form">
+<h3>Customer feedback</h3><p>After talking to the customer, record why they chose another way to pay or what you still need to find out.</p>
+<div class="account-search"><div><label for="outcome">What did you learn?</label>
+<select id="outcome" required><option value="">Choose an outcome</option><option value="reconciliation">Reconciliation friction</option><option value="pricing">Pricing or financing</option><option value="billing_cycle">Billing cycle</option><option value="coverage">Invoice connection or coverage</option><option value="other">Other confirmed reason</option><option value="unresolved">Still unresolved</option></select></div>
+<div><label for="customer-note">Customer comment</label><textarea id="customer-note" rows="3" maxlength="500" placeholder="Summarize what the customer said and include an example if they gave one." required></textarea></div></div>
+<label for="pilot-invite"><input id="pilot-invite" type="checkbox" disabled> Suggest this company for the invoice-matching pilot</label>
+<button type="submit" class="primary">Save feedback</button>
+<p id="outcome-status" role="status"></p>
+</form><div id="saved-feedback" hidden><h3>Latest saved feedback</h3><p id="saved-feedback-outcome"></p><p id="saved-feedback-comment"></p></div>
+
+</section>
+
+</div>
+<dialog id="external-dialog" aria-labelledby="external-dialog-title">
+<form id="external-match-form">
+<div class="external-dialog-head"><h2 id="external-dialog-title">Match an invoice to a transfer</h2><button id="external-close" type="button" aria-label="Close invoice review">Close</button></div>
+<div class="external-pair">
+<section class="external-record" aria-labelledby="external-invoice-heading"><h3 id="external-invoice-heading">Invoice</h3><p id="external-invoice-details"></p><p id="external-invoice-source" class="muted"></p></section>
+<div class="external-join"><span aria-hidden="true">↔</span><strong>Match</strong></div>
+<section class="external-record" aria-labelledby="external-transfer-heading"><h3 id="external-transfer-heading">External transfer</h3>
+<p id="external-transfer-help" class="muted"></p>
+<label for="external-reference">Transfer reference</label><input id="external-reference" required>
+<label for="external-supplier">Supplier reference on the transfer record</label><input id="external-supplier" required>
+<label for="external-amount">Amount in Mexican pesos</label><input id="external-amount" inputmode="decimal" required>
+<label for="external-date">Payment date</label><input id="external-date" type="date" required>
+</section>
+</div>
+<p id="external-dialog-status" role="status"></p>
+<button id="external-match" class="primary" type="submit">Match</button>
+</form></dialog>
+</main>
+<script id="account-data" type="application/json"><!-- DATA --></script>
+<script id="retention-script">
+<!-- CSV_PARSER -->
+<!-- EXTERNAL_MODULE -->
+<!-- INLINE_MATCH -->
+const byId = id => document.getElementById(id);
+const {accounts, cohorts, suggestions, invoiceCandidates, companyInvoices, paymentPacket} = JSON.parse(byId('account-data').textContent);
+let listMode = 'inactive';
+let selectedState = '';
+let selectedOutcome = '';
+const outcomeKey = 'billpay-cs-outcomes-v1-' + byId('account-data').dataset.packet;
+let outcomes = {};
+const draftKey = outcomeKey + '-drafts';
+const exportKey = outcomeKey + '-exports';
+function readReviewState(key) {
+  try { return JSON.parse(localStorage.getItem(key) ?? '{}') ?? {}; }
+  catch { return {}; }
+}
+function writeReviewState(key, value) {
+  try { localStorage.setItem(key,JSON.stringify(value)); }
+  catch { /* The current page still has the review in memory. */ }
+}
+const drafts = readReviewState(draftKey);
+const exported = readReviewState(exportKey);
+const returning = new URLSearchParams(window.location.search);
+const fallbackDraft = new URLSearchParams(window.location.hash.slice(1));
+
+function captureDraft(id) {
+  const draft = {outcome:byId('outcome').value,note:byId('customer-note').value,pilot:byId('pilot-invite').checked};
+  drafts[id] = draft;
+  writeReviewState(draftKey,drafts);
+  return draft;
+}
+
+function renderTransfers(account) {
+  const missing = account.friction.filter(row => row[3] === 'No invoice link');
+  const manual = account.friction.filter(row => row[3] === 'Linked manually');
+  const quarter = rows => rows.filter(([,date]) => date >= '2026-04-01' && date < '2026-07-01').length;
+  byId('transfer-windows').textContent = 'April–June 2026: ' + quarter(missing) + ' missing links, ' + quarter(manual) +
+    ' manually linked. All periods in the packet: ' + missing.length + ' missing links, ' + manual.length + ' manually linked.';
+  byId('attention-transfers').replaceChildren(...missing.map(([payment,date,,status,amount]) => {
+    const box = element('div',undefined,'transfer-row');
+    const link = element('button','Check invoice link','transfer-action');
+    link.type = 'button';
+    link.setAttribute('aria-label','Check invoice link for ' + payment);
+    link.setAttribute('aria-expanded','false');
+    link.addEventListener('click', () =>
+      toggleInlineMatch(box,link,account.id,payment,date,amount,invoiceCandidates[payment]));
+    const proposal = exported[account.id]?.[payment] ? ' · Proposed link exported' :
+      suggestions[payment] ? ' · Suggested invoice available' : ' · No suggested invoice';
+    box.append(payment + ' · ' + date.slice(0,10) + ' · ' + money.format(amount) + ' · ' + status,element('span',proposal,'transfer-proposal-status'),' · ',link);
+    return box;
+  }));
+  byId('manual-transfers').hidden = !manual.length;
+  byId('manual-list').replaceChildren(...manual.map(([payment,date,,status,amount]) =>
+    element('li',payment + ' · ' + date.slice(0,10) + ' · ' + money.format(amount) + ' · ' + status)));
+}
+let storageAvailable = true;
+try {
+  outcomes = JSON.parse(localStorage.getItem(outcomeKey) ?? '{}') ?? {};
+} catch {
+  storageAvailable = false;
+}
+
+function recurringOutside(account) {
+  return account.outside > 0 && account.timeline.filter(month => month.due > 0).length >= 2 &&
+    account.timeline.every(month => month.gaps.length === 0);
+}
+
+function renderCS(account) {
+  const due = account.timeline.reduce((sum, month) => sum + month.due, 0);
+  const gapDays = account.timeline.reduce((sum, month) => sum + month.gaps.length, 0);
+  const missing = account.friction.filter(row => row[3] === 'No invoice link').length;
+  const manual = account.friction.length - missing;
+  byId('cs-heading').textContent = 'Customer Success account review · ' + account.id;
+  byId('observations').textContent = due + ' bills due in April–June. ' + account.outside +
+    ' paid outside BillPay. ' + (gapDays ? gapDays + ' days without complete invoice coverage.' : 'Complete invoice coverage.') +
+    ' Bulk history: ' + missing + ' settled payments still missing an invoice link and ' + manual + ' linked manually.';
+  const questions = {
+    'Check the invoice connection': 'Were invoices still coming into Clara during April–June? Did the connection or accounting setup change?',
+    'Revisit at the next bill': 'When are your next supplier bills due, and how do you expect to pay them?',
+    'Investigate reconciliation': 'What made you choose another way to pay these suppliers? If matching invoices came up, ask for one payment that was harder to match in BillPay.',
+    'Ask why payments went elsewhere': 'What led you to pay these bills another way? Did pricing, financing, or your payment workflow influence the choice?',
+    'Review matching exceptions': 'How much time did linking these payments to invoices take at your last close?',
+    'Monitor payment activity': 'Which supplier payments do you send through BillPay today, and what makes you choose another channel for the rest?'
+  };
+  byId('customer-question').textContent = questions[account.suggestion[0]] ??
+    'How were the recent bills paid, and what records can we check together to confirm the payment channel?';
+  renderTransfers(account);
+  const draft = drafts[account.id];
+  const saved = outcomes[account.id];
+  renderSavedFeedback(saved);
+  byId('outcome').value = draft?.outcome ?? saved?.outcome ?? '';
+  byId('customer-note').value = draft?.note ?? saved?.note ?? '';
+  byId('pilot-invite').checked = Boolean(draft?.pilot ?? saved?.pilot);
+  updatePilot();
+  byId('outcome-status').textContent = draft ? 'Your draft is still here.' : saved ? 'Last saved ' + new Date(saved.savedAt).toLocaleString() :
+    (storageAvailable ? 'No customer outcome recorded yet.' : 'Browser storage is unavailable. Export outcomes before closing the page.');
+}
+
+function renderSavedFeedback(saved) {
+  byId('saved-feedback').hidden = !saved;
+  byId('saved-feedback-outcome').textContent = saved ? outcomeLabels[saved.outcome] : '';
+  byId('saved-feedback-comment').textContent = saved?.note ?? '';
+}
+
+function updatePilot() {
+  const enabled = byId('outcome').value === 'reconciliation';
+  byId('pilot-invite').disabled = !enabled;
+  if (!enabled) byId('pilot-invite').checked = false;
+}
+
+byId('outcome-form').addEventListener('input', () => {
+  updatePilot();
+  if (byAccount.has(byId('account').value)) captureDraft(byId('account').value);
+});
+byId('outcome').addEventListener('change', updatePilot);
+byId('outcome-form').addEventListener('submit', event => {
+  event.preventDefault();
+  const id = byId('account').value;
+  const outcome = byId('outcome').value;
+  const note = byId('customer-note').value.trim();
+  if (!byAccount.has(id) || !outcome || !note) {
+    byId('outcome-status').textContent = 'Choose an outcome and briefly record what the customer said.';
+    return;
+  }
+  delete drafts[id];
+  writeReviewState(draftKey,drafts);
+  outcomes[id] = {outcome,note,pilot:outcome === 'reconciliation' && byId('pilot-invite').checked, savedAt:new Date().toISOString()};
+  try {
+    localStorage.setItem(outcomeKey,JSON.stringify(outcomes));
+    byId('outcome-status').textContent = 'Outcome saved in this browser.';
+  } catch {
+    byId('outcome-status').textContent = 'Outcome saved for this session. Export it before closing this page.';
+  }
+  renderSavedFeedback(outcomes[id]);
+  byId('export-outcomes').disabled = false;
+  renderFeedback(accounts.filter(inPopulation));
+});
+
+byId('export-outcomes').addEventListener('click', () => {
+  const escape = value => {
+    const text = String(value);
+    const safe = /^[=+\-@\t\r\n]/.test(text) ? "'" + text : text;
+    return '"' + safe.replaceAll('"','""') + '"';
+  };
+  const lines = ['company_id,customer_outcome,customer_evidence,suggest_for_reconciliation_pilot,saved_at'];
+  for (const [id,row] of Object.entries(outcomes)) {
+    lines.push([id,row.outcome,row.note,row.pilot,row.savedAt].map(escape).join(','));
+  }
+  const url = URL.createObjectURL(new Blob([lines.join('\n') + '\n'],{type:'text/csv'}));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'customer_success_outcomes.csv';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url),1000);
+});
+byId('export-outcomes').disabled = !Object.keys(outcomes).length;
+const byAccount = new Map(accounts.map(account => [account.id, account]));
+const money = new Intl.NumberFormat('en-MX',{style:'currency',currency:'MXN',currencyDisplay:'code'});
+const share = value => value === '' ? 'Unavailable' : new Intl.NumberFormat('en',{style:'percent',maximumFractionDigits:1}).format(value);
+const demo = accounts.find(account => account.inactive && account.id === 'CMP-10041' && account.friction.some(row => row[3] === 'No invoice link'))
+  ?? accounts.find(account => account.inactive && account.industry === 'MANUFACTURING' && account.suggestion[0] === 'Investigate reconciliation' && account.friction.some(row => row[3] === 'No invoice link'));
+const stateLabel = state => ({ACTIVE:'Active',LAPSED:'Stop using BillPay',IMMATURE:'Too new for lapse assessment',NOT_DUE:'Bills due in fewer than two months',INSUFFICIENT_DATA:'Incomplete invoice coverage'})[state];
+const categorySelect = byId('case-category');
+for (const state of ['LAPSED','ACTIVE','NOT_DUE','INSUFFICIENT_DATA','IMMATURE']) {
+  categorySelect.append(new Option(stateLabel(state),state));
+}
+categorySelect.addEventListener('change', () => {
+  selectedState = categorySelect.value;
+  updateList();
+});
+const inPopulation = account => byId('population').value === 'all' || account.state !== 'IMMATURE';
+
+function element(tag, text, className) {
+  const node = document.createElement(tag);
+  if (text !== undefined) node.textContent = text;
+  if (className) node.className = className;
+  return node;
+}
+
+function bar(label, value, width, action) {
+  const item = element(action ? 'button' : 'div', undefined, 'bar-row');
+  const track = element('span', undefined, 'bar-track');
+  track.setAttribute('aria-hidden', 'true');
+  const fill = element('span', undefined, 'bar-fill');
+  fill.style.width = width + '%';
+  track.append(fill);
+  item.append(element('span', label), track, element('strong', value));
+  if (action) {
+    item.type = 'button';
+    item.addEventListener('click', action);
+  }
+  return item;
+}
+
+function renderCharts(population) {
+  const complete = new Set(cohorts.filter(row => Number(row.tenure_period) === 6).map(row => row.cohort_month));
+  const series = Array.from({length:6}, (_,index) => {
+    const rows = cohorts.filter(row => Number(row.tenure_period) === index + 1 && complete.has(row.cohort_month));
+    const count = rows.reduce((sum,row) => sum + Number(row.companies_with_payment),0);
+    const total = rows.reduce((sum,row) => sum + Number(row.cohort_size),0);
+    return total ? bar('Month ' + (index + 1), count.toLocaleString('en-US') + ' of ' + total.toLocaleString('en-US') + ' · ' + share(count / total), 100 * count / total) : null;
+  }).filter(Boolean);
+  byId('cohort-chart').replaceChildren(...(series.length ? series : [element('p','No cohorts have completed six periods.')]));
+  const inactive = population.filter(account => account.inactive);
+  const bars = ['LAPSED','ACTIVE','NOT_DUE','INSUFFICIENT_DATA','IMMATURE'].map(state => {
+    const count = inactive.filter(account => account.state === state).length;
+    return count ? bar(stateLabel(state), count, 100 * count / inactive.length, () => {
+      byId('filter').value = '';
+      openAccounts('inactive',state);
+      byId('account').focus();
+    }) : null;
+  }).filter(Boolean);
+  byId('state-chart').replaceChildren(...(bars.length ? bars : [element('p','No inactive accounts in this population.')]));
+}
+
+const outcomeLabels = {
+  reconciliation:'Reconciliation friction', pricing:'Pricing or financing', billing_cycle:'Billing cycle',
+  coverage:'Invoice connection or coverage', other:'Other confirmed reason', unresolved:'Still unresolved'
+};
+
+function renderFeedback(population) {
+  const reviewed = population.filter(account => outcomes[account.id]?.outcome);
+  const pilot = reviewed.filter(account => outcomes[account.id].pilot).length;
+  const proposals = population.reduce((sum,account) => sum +
+    account.friction.filter(row => row[3] === 'No invoice link' && exported[account.id]?.[row[0]]).length,0);
+  byId('feedback-panel').hidden = !reviewed.length && !proposals;
+  byId('feedback-summary').textContent = reviewed.length + ' accounts with saved outcomes · ' +
+    pilot + ' suggested for the reconciliation pilot · ' + proposals + ' exported link proposals pending confirmation';
+  const rows = Object.entries(outcomeLabels).flatMap(([key,label]) => {
+    const count = reviewed.filter(account => outcomes[account.id].outcome === key).length;
+    return count ? [bar(label,count,100 * count / reviewed.length,() => {
+      byId('filter').value = '';
+      byId('follow-up').checked = false;
+      openAccounts('all','',key);
+      byId('account').focus();
+    })] : [];
+  });
+  byId('feedback-outcomes').replaceChildren(...(rows.length ? rows :
+    [element('p','No customer outcomes saved for these companies yet.')]));
+}
+
+function renderBillChart(timeline) {
+  const channels = [
+    ['billpay','Paid through BillPay','#08766a'],
+    ['outside','Paid elsewhere','#375b81'],
+    ['unknown','Paid, channel unknown','#9a631a'],
+    ['unrecorded','No payment recorded','#687684']
+  ];
+  const maximum = Math.max(1,...timeline.map(month => month.due));
+  byId('bill-chart').replaceChildren(...timeline.map(month => {
+    const line = element('div');
+    line.append(element('strong',month.month + ' · ' + month.due + ' bills'));
+    const stack = element('div',undefined,'bill-stack');
+    stack.setAttribute('aria-hidden','true');
+    const labels = element('div',undefined,'bill-key');
+    for (const [key,label,color] of channels) {
+      const mark = element('span');
+      mark.style.width = (100 * month[key] / maximum) + '%';
+      mark.style.background = color;
+      stack.append(mark);
+      const legend = element('span',label + ' ' + month[key]);
+      legend.style.setProperty('--key',color);
+      labels.append(legend);
+    }
+    line.append(stack,labels);
+    return line;
+  }));
+}
+
+function row(values) {
+  const tr = document.createElement('tr');
+  for (const value of values) {
+    const td = document.createElement('td');
+    td.textContent = value;
+    tr.append(td);
+  }
+  return tr;
+}
+
+function showAccount() {
+  const account = byAccount.get(byId('account').value);
+  byId('review').hidden = !account || byId('accounts').hidden;
+  if (!account) return;
+  renderCS(account);
+  renderExternal(account);
+  renderReconciliationProgress(account);
+  byId('status').textContent = (account.inactive ? 'Dashboard: inactive for 30 days' : 'Dashboard: paid through BillPay in the last 30 days') + ' · Case review: ' + stateLabel(account.state);
+  const [billpay, noAuto, contribution] = account.metrics;
+  byId('metrics').textContent = 'BillPay share: ' + share(billpay) +
+    ' · Share of settled payments without an automatic match: ' + share(noAuto) +
+    ' · April–June contribution: ' + money.format(contribution);
+  renderBillChart(account.timeline);
+  byId('timeline').replaceChildren(...account.timeline.map(month => row([month.month,
+    (month.days - month.gaps.length) + '/' + month.days, month.rejected, month.settled, month.missing, month.manual])));
+  byId('coverage').textContent = account.timeline.flatMap(month => month.gaps)
+    .map(([date,status,reason]) => [date,status.replaceAll('_',' ').toLowerCase(),reason].filter(Boolean).join(' · ')).join('\n') || 'Complete coverage on every day in April–June.';
+  byId('coverage').style.whiteSpace = 'pre-line';
+  byId('suggestion').textContent = '' + account.suggestion[0];
+  byId('reason').textContent = account.suggestion[1];
+}
+
+function updateList() {
+  const population = accounts.filter(inPopulation);
+  const query = byId('filter').value.trim().toUpperCase();
+const inactiveCount = population.filter(account => account.inactive).length;
+const eligible = population.filter(account => (listMode === 'all' || account.inactive) && (!selectedState || account.state === selectedState) &&
+    (!selectedOutcome || outcomes[account.id]?.outcome === selectedOutcome));
+const matches = eligible.filter(account => account.id.toUpperCase().includes(query) && (!byId('follow-up').checked || recurringOutside(account)));
+byId('inactive').textContent = 'Inactive companies · ' + inactiveCount;
+byId('all-accounts').textContent = 'Explore all companies · ' + accounts.length;
+byId('accounts-title').textContent = selectedOutcome ? 'Customer outcome · ' + outcomeLabels[selectedOutcome] : listMode === 'all' ? 'All companies' : 'Inactive companies' + (selectedState ? ' · ' + stateLabel(selectedState) : '');
+byId('account-scope').textContent = listMode === 'all'
+  ? 'Includes both companies that paid recently and companies marked inactive.'
+  : 'These accounts had no settled BillPay payment in the 30-day window. The case state uses its own rules.';
+byId('count').textContent = matches.length + ' of ' + eligible.length + ' companies shown';
+renderCharts(population);
+  renderFeedback(population);
+byId('account').replaceChildren(...matches.map(account => {
+  const gapDays = account.timeline.reduce((sum,month) => sum + month.gaps.length,0);
+  return new Option(account.id + ' · ' + stateLabel(account.state) +
+    ' · ' + (gapDays ? gapDays + ' coverage gap days' : 'complete coverage'), account.id);
+}));
+  showAccount();
+}
+
+function openAccounts(mode = 'inactive', state = '', outcome = '') {
+  selectedOutcome = outcome;
+  listMode = mode;
+  selectedState = state;
+  categorySelect.value = state;
+  byId('accounts').hidden = false;
+  byId('inactive').setAttribute('aria-expanded','true');
+  updateList();
+}
+byId('inactive').addEventListener('click', () => {byId('filter').value = ''; openAccounts();});
+byId('all-accounts').addEventListener('click', () => {byId('population').value = 'all'; byId('filter').value = ''; openAccounts('all');});
+byId('population').addEventListener('change', updateList);
+byId('filter').addEventListener('input', updateList);
+byId('follow-up').addEventListener('change', updateList);
+byId('account').addEventListener('change', showAccount);
+if (demo) {
+  byId('demo').hidden = false;
+  byId('demo').addEventListener('click', () => {
+    if (!inPopulation(demo)) byId('population').value = 'all';
+    byId('follow-up').checked = false;
+    byId('filter').value = demo.id;
+    openAccounts();
+    byId('account').focus();
+  });
+}
+const reconciliationReviewKey = outcomeKey + '-finished-reconciliation';
+
+function reconciliationProgress(account) {
+  const refs = readReviewState(externalKey())[account.id] ?? {};
+  const invoices = account.outsideInvoices;
+  const confirmed = invoices.filter(invoice => refs[invoice.id]).length;
+  const mock = invoices.filter(invoice => refs[invoice.id]?.mock).length;
+  const pending = account.friction.filter(row => row[3] === 'No invoice link');
+  const sent = pending.filter(row => exported[account.id]?.[row[0]]).length;
+  return {invoices:invoices.length,confirmed,mock,pending:pending.length,sent};
+}
+
+function renderReconciliationProgress(account) {
+  const value = reconciliationProgress(account);
+  const closed = readReviewState(reconciliationReviewKey)[account.id];
+  const done = closed?.snapshot === JSON.stringify(value);
+  const remaining = value.pending - value.sent;
+  const needsFollowUp = value.confirmed < value.invoices || remaining > 0 || value.sent > 0 || value.mock > 0;
+  byId('reconciliation-progress').hidden = !value.invoices && !value.pending;
+  byId('reconciliation-progress-summary').textContent =
+    'Outside BillPay: ' + value.confirmed + ' of ' + value.invoices + ' transfer references recorded' +
+    (value.mock ? ' (' + value.mock + ' mock)' : '') + '. BillPay: ' + value.sent +
+    ' proposals exported and awaiting confirmation, ' + remaining + ' still need an invoice or an exported proposal.';
+  byId('reconciliation-progress-status').textContent = done
+    ? (needsFollowUp ? 'Review finished with follow-up items. Open items still need confirmation.' : 'Review finished.')
+    : (needsFollowUp ? 'You can finish the review with these items still open.' : 'Ready to finish the review.');
+  byId('finish-reconciliation').hidden = done;
+  byId('finish-reconciliation').textContent = needsFollowUp ? 'Finish review with open items' : 'Finish review';
+  byId('reopen-reconciliation').hidden = !done;
+}
+
+byId('finish-reconciliation').addEventListener('click', () => {
+  const account = byAccount.get(byId('account').value);
+  if (!account) return;
+  const saved = readReviewState(reconciliationReviewKey);
+  const snapshot = JSON.stringify(reconciliationProgress(account));
+  saved[account.id] = {snapshot,finishedAt:new Date().toISOString()};
+  writeReviewState(reconciliationReviewKey,saved);
+  renderReconciliationProgress(account);
+  if (readReviewState(reconciliationReviewKey)[account.id]?.snapshot !== snapshot) {
+    byId('reconciliation-progress-status').textContent = 'This browser couldn’t save the review.';
+  }
+});
+byId('reopen-reconciliation').addEventListener('click', () => {
+  const account = byAccount.get(byId('account').value);
+  if (!account) return;
+  const saved = readReviewState(reconciliationReviewKey);
+  delete saved[account.id];
+  writeReviewState(reconciliationReviewKey,saved);
+  renderReconciliationProgress(account);
+});
+
+setupExternal();
+const returnId = returning.get('company');
+if (byAccount.has(returnId)) {
+  const account = byAccount.get(returnId);
+  if (fallbackDraft.has('draft')) {
+    try {
+      const draft = JSON.parse(fallbackDraft.get('draft'));
+      if (typeof draft?.note === 'string') drafts[returnId] = draft;
+    } catch { /* Keep any existing draft. */ }
+  }
+  const payment = returning.get('exported');
+  if (account.friction.some(row => row[0] === payment && row[3] === 'No invoice link')) {
+    exported[returnId] = {...exported[returnId],[payment]:true};
+    writeReviewState(exportKey,exported);
+  }
+  byId('population').value = returning.get('population') === 'all' || account.state === 'IMMATURE' ? 'all' : 'mature';
+  byId('filter').value = returnId;
+openAccounts(account.inactive && returning.get('mode') !== 'all' ? 'inactive' : 'all');
+byId('handoff-result').hidden = false;
+byId('handoff-result').textContent = exported[returnId]?.[payment]
+  ? 'Proposal exported for ' + payment + '. The invoice link is still awaiting confirmation.'
+  : 'Returned to ' + returnId + '. Continue the account review here.';
+byId('cs-heading').focus();
+  try { window.history.replaceState(null,'',window.location.pathname + '?company=' + encodeURIComponent(returnId)); }
+  catch { /* File URLs can restrict history changes. */ }
+} else updateList();
+</script>
+
+<script>
+/* Cross-site links. The memo and this app can live in different places. Either
+   edit MEMO_URL below, or open the app once with ?memo=<url of the memo page>
+   and this tab remembers it. The default keeps the repo layout working offline. */
+const MEMO_URL = '../../billpay-explained.html';
+
+(() => {
+  const safe = value => {
+    value = (value ?? '').trim();
+    if (!value) return null;
+    try {
+      const url = new URL(value, location.href);
+      return ['http:', 'https:', 'file:'].includes(url.protocol) ? url.href : null;
+    } catch { return null; }
+  };
+  const store = 'billpay-memo-url';
+  let supplied = safe(new URLSearchParams(location.search).get('memo'));
+  if (supplied) { try { sessionStorage.setItem(store, supplied); } catch {} }
+  else { try { supplied = safe(sessionStorage.getItem(store)); } catch {} }
+  const base = new URL(supplied ?? MEMO_URL, location.href);
+  const here = location.href.split(/[?#]/)[0].replace(/[^/]*$/, '');
+  for (const link of document.querySelectorAll('[data-memo]')) {
+    try {
+      const url = new URL(link.dataset.memo, base);
+      if (supplied) url.searchParams.set('app', here);
+      link.href = url.href;
+    } catch { /* keep the relative href written in the markup */ }
+  }
+})();
+</script>
+</body>
+</html>

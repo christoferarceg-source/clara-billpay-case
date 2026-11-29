@@ -1,0 +1,686 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clara BillPay · Reconciliation pilot</title>
+<style>
+:root{color-scheme:light;--ink:#19302c;--green:#1d5447;--line:#d7e2db;--muted:#47605a}
+*{box-sizing:border-box}body{margin:0;background:#f4f7f3;color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{width:min(1120px,calc(100% - 32px));margin:32px auto}header{background:#173a32;color:white;padding:26px;border-radius:18px}
+h1{font:500 clamp(2rem,5vw,3.5rem)/1.1 Georgia,serif;margin:6px 0 12px}h2{font-size:1.25rem;margin-top:0}p{margin:0 0 12px}
+header a{color:#dceee3}header p{color:#e2f3e9}.layout{display:grid;grid-template-columns:1fr 2fr;gap:16px;margin-top:16px}
+section{background:white;border:1px solid var(--line);padding:18px;border-radius:14px;min-width:0}
+label{display:block;font-weight:600;margin-bottom:5px}
+input,select,button{font:inherit;padding:8px 10px;border-radius:8px;border:1px solid #a5b6ad;min-height:42px}
+input,select{width:100%;margin-bottom:12px;background:white;color:inherit}button{background:var(--green);color:white;cursor:pointer}button.secondary{background:white;color:var(--green)}
+small,.muted{color:var(--muted)}.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:13px 0}.facts div{background:#edf3ef;padding:11px;border-radius:8px}
+.facts strong{display:block}.actions{display:flex;gap:8px;flex-wrap:wrap}.result{margin:12px 0;padding:12px;border-left:4px solid var(--green);background:#edf3ef}
+#status{margin:10px 0}.evidence{overflow-wrap:anywhere}details{margin-top:14px}summary{cursor:pointer;font-weight:650}
+[hidden]{display:none!important}@media(max-width:680px){.layout{grid-template-columns:1fr}.facts{grid-template-columns:1fr}}
+.start{margin-top:16px;display:flex;align-items:center;justify-content:space-between;gap:16px;background:#e3f1e9;border-color:#bad6c6}
+.start h2{margin-bottom:4px}.start p{margin:0}.start button{flex-shrink:0}
+.invoice-step{margin:18px 0;padding:14px;background:#f1f6f2;border-radius:10px}
+.invoice-step h3{margin:0 0 8px;font-size:1.05rem}
+#export-panel{border-top:1px solid var(--line);padding-top:12px}
+@media(max-width:680px){.start{align-items:flex-start;flex-direction:column}}
+:root{color-scheme:light;--ink:#142230;--green:#086c64;--line:#dce3e9;--muted:#475c70}
+body{background:#eef2f6}
+main{display:grid;grid-template-columns:172px minmax(0,1fr);width:min(1250px,calc(100% - 32px));border:1px solid #d9e3eb;border-radius:18px;overflow:hidden;background:#f6f8fa}
+.workspace{min-width:0;padding:clamp(14px,3vw,30px)}
+.pilot-nav{display:flex;flex-direction:column;gap:8px;background:#172a45;padding:22px 12px;color:#f4f8ff}
+.pilot-nav .brand-name{font-weight:750;font-size:1.1rem;padding:0 8px 14px}
+.pilot-nav .brand-name span{color:#a6e4d5}
+.pilot-nav a{color:#e2ebf6;padding:9px 8px;border-radius:7px;text-decoration:none}
+.pilot-nav a[aria-current]{background:#2b4762}
+header{background:transparent;color:var(--ink);padding:0;border-radius:0}
+header p{color:var(--muted)}
+header h1{font-family:system-ui,sans-serif;font-weight:650;letter-spacing:-.05em}
+.start{background:#e7f3f1;border-color:#c6dfdb}
+.invoice-step,.facts div,.result{background:#edf4f6}
+button.secondary{color:var(--green);border-color:#a3b9ba}
+button:disabled{opacity:.56;cursor:default}
+:focus-visible{outline:2px solid #177980;outline-offset:3px}
+a{color:#245482}
+@media(max-width:800px){main{grid-template-columns:1fr}.pilot-nav{flex-direction:row;align-items:center;flex-wrap:wrap;padding:10px 14px}.pilot-nav .brand-name{padding:0 8px 0 0}.layout{grid-template-columns:1fr}}
+#tour{margin-top:12px;border-color:#a6cbc6}
+.tour-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.tour-top h2{margin:0}
+#tour-steps{display:flex;gap:8px 24px;flex-wrap:wrap;padding-left:22px;margin:12px 0;color:var(--muted)}
+#tour-steps li[aria-current="step"]{color:var(--green);font-weight:750}
+[aria-describedby~="tip-copy"]{outline:2px solid var(--green);outline-offset:3px}
+.tour-tip{position:fixed;z-index:10;max-width:min(235px,calc(100vw - 24px));padding:8px 11px;background:#17304b;color:white;border-radius:8px;font-size:.875rem;box-shadow:0 3px 12px #172a4530;pointer-events:auto}
+.tour-tip::before{content:"";position:absolute;left:var(--tip-arrow,22px);width:9px;height:9px;background:inherit;transform:translateX(-50%) rotate(45deg);top:-4px}
+.tour-tip button{display:block;margin-top:6px;min-height:30px;padding:3px 10px;font-size:.8rem;background:#e0f2ee;color:#17304b}
+.tour-tip.above::before{top:auto;bottom:-4px}
+.workspace[data-handoff] .layout{grid-template-columns:minmax(0,1fr)}
+.workspace[data-handoff] #review-panel{max-width:820px}
+#handoff-status{padding:10px 12px;background:#edf4f6;border-radius:8px}
+#return-after-export{display:inline-block;padding:8px 12px;border:1px solid #a3b9ba;border-radius:8px;color:#086c64;font-weight:650}
+#invoice-browser{margin:0 0 16px;padding:10px 12px;background:#fff;border-radius:8px;border:1px solid var(--line)}
+#invoice-browser summary{min-height:32px}
+#invoice-browser .compact-check{width:auto;min-height:0;margin:0 5px 0 0;accent-color:#086c64}
+.invoice-table{overflow:auto;margin-bottom:10px}
+.invoice-table table{width:100%;border-collapse:collapse;font-size:.88rem}
+.invoice-table th,.invoice-table td{padding:6px;text-align:left;white-space:nowrap;border-bottom:1px solid var(--line)}
+.invoice-table button{font-size:inherit;white-space:nowrap}
+.match-pair{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:stretch;gap:10px;margin-bottom:12px}
+.match-record{padding:12px;background:#fff;border:1px solid #c7dcd9;border-radius:9px;overflow-wrap:anywhere}
+.match-record h3{margin:0 0 8px;font-size:.9rem;color:var(--muted)}
+.match-record p{font-size:1.15rem;font-weight:650;margin:4px 0}
+.match-connector{display:grid;align-content:center;justify-items:center;text-align:center;color:#086c64;font-size:.8rem}
+.match-connector span{font-size:1.6rem;line-height:1}
+@media(max-width:560px){.match-pair{grid-template-columns:1fr}.match-connector span{transform:rotate(90deg)}}
+</style>
+</head>
+<body>
+<main>
+<nav class="pilot-nav" aria-label="Pilot navigation">
+  <span class="brand-name">Clara <span>BillPay</span></span>
+  <a id="back-to-account" href="index.html">Retention investigation</a>
+  <a href="../../billpay-explained.html#decision" data-memo="#decision">Decision memo ↗</a>
+</nav>
+<div class="workspace" id="operator-workspace">
+<header><h1>Match a payment to an invoice</h1><p>Find the invoice a supplier payment covered, then download the proposed match.</p></header>
+<noscript><p>Open the generated index.html in a browser with JavaScript enabled to load the payment queue.</p></noscript>
+<p id="source-help"><a href="output/reconciliation.html">Open the pilot app with case data</a></p>
+<div id="operator-layout" hidden>
+<section class="start" id="demo-start" hidden>
+  <div><h2>Try an example</h2>
+  <p>A supplier has already been paid. Your job is to confirm which invoice the payment belongs to.</p></div>
+  <button id="demo" type="button" aria-controls="tour">Start walkthrough</button>
+</section>
+<section id="tour" aria-labelledby="tour-heading" hidden>
+  <div class="tour-top"><h2 id="tour-heading">Guided example</h2><button type="button" class="secondary" id="close-tour">Exit walkthrough</button></div>
+  <ol id="tour-steps"><li>Company</li><li>Payment</li><li>Invoice reference</li><li>Check link</li><li>Approve</li><li>Export</li></ol>
+  <p id="tour-instruction" aria-live="polite"></p>
+
+</section>
+<div class="layout">
+<section id="company-picker" aria-labelledby="queue-heading">
+<h2 id="queue-heading">Find a company</h2>
+
+<label for="filter">Which companies to show</label>
+<select id="filter"><option value="all">April–June · missing links</option><option value="history">All periods · missing links</option><option value="focus">51–250 employees · active or stopped paying</option><option value="manual">Companies with manual links only</option></select>
+<label for="search">Search by company reference</label><input id="search" type="search" placeholder="CMP-…" autocomplete="off">
+<label for="company">Company</label><select id="company"></select>
+<p id="count" class="muted" aria-live="polite">Loading payment queue…</p>
+<details><summary>Load invoice references from a spreadsheet file</summary>
+<label for="intake-type">Evidence source</label><select id="intake-type"><option value="UPLOAD_REFERENCE">Bulk upload</option><option value="PROVIDER_A_NEXT_DAY_REPLAY">Provider A next-day detail replay</option></select>
+<label for="intake">Invoice reference file (.csv)</label><input id="intake" type="file" accept=".csv,text/csv">
+<p><small>Use columns payment_id and invoice_reference. For this case use the invoice references from the case data. Imported references fill in as you select each transfer.</small></p>
+<p id="intake-status" role="status"></p>
+</details>
+<a href="company_review.csv" download>Download company review</a>
+<details><summary>Pilot success measures</summary><p>Compare against similar pilot-eligible companies. Track the share of settled bulk payments requiring manual links, time spent by the customer’s Accounts Payable team, eligible BillPay share, and contribution. Monitor rejected transfers and duplicate or incorrect links.</p><p>Review whether higher matching quality translated into higher BillPay usage before investing in the next stage.</p></details>
+</section>
+<section id="review-panel" aria-labelledby="evidence-heading">
+<h2 id="evidence-heading">Review the payment</h2><p id="handoff-status" role="status" hidden></p><p><a id="return-from-payment" href="index.html" hidden>Back to account review</a></p>
+<p id="context"></p>
+<div id="work" hidden>
+<div id="payment-picker"><label for="payment">Completed supplier payment</label><select id="payment"></select></div>
+<div id="facts" class="facts"></div>
+<p id="reason" class="evidence"></p>
+<div class="invoice-step"><h3>Check the invoice</h3><div id="candidate" class="result"><p id="candidate-evidence"></p><button id="use-candidate" type="button" class="secondary" hidden>Use suggested invoice reference</button></div><details id="invoice-browser">
+  <summary>Browse the company’s open invoices</summary>
+  <p id="compare-payment" class="muted"></p>
+  <label for="invoice-search">Search by invoice or supplier reference</label>
+  <input id="invoice-search" type="search" placeholder="Invoice or supplier reference">
+  <label for="exact-invoices"><input class="compact-check" id="exact-invoices" type="checkbox" checked> Show only invoices with the same amount</label>
+  <p id="invoice-count" role="status"></p>
+  <div class="invoice-table" role="region" aria-label="Open invoice records" tabindex="0">
+    <table><thead><tr><th scope="col">Invoice</th><th scope="col">Supplier</th><th scope="col">Amount</th><th scope="col">Issued</th><th scope="col">Due</th><th scope="col">Source</th><th scope="col">Review</th></tr></thead><tbody id="invoice-records"></tbody></table>
+  </div>
+  <p><small>These are invoice records from the case packet. Confirm which invoice the transfer paid with the customer or the original payment upload.</small></p>
+</details><label for="invoice-id">Invoice reference</label>
+<input id="invoice-id" autocomplete="off" placeholder="OBL-…" aria-describedby="ref-help">
+<p id="ref-help"><small>Use the reference from the customer’s payment upload or the provider’s report.</small></p>
+<div class="actions"><button id="upload" type="button">Check invoice reference</button><button id="retry" type="button" class="secondary">Check next-day report</button></div>
+<p id="status" role="status"></p></div>
+<div id="proposal" class="result" hidden><div class="match-pair">
+  <section class="match-record" aria-labelledby="match-payment-heading">
+    <h3 id="match-payment-heading">Completed payment</h3>
+    <strong id="match-payment-ref"></strong>
+    <p id="match-payment-amount"></p>
+    <small id="match-payment-date"></small>
+  </section>
+  <div class="match-connector"><span aria-hidden="true">⟷</span><strong>Proposed match</strong><small>Same amount</small></div>
+  <section class="match-record" aria-labelledby="match-invoice-heading">
+    <h3 id="match-invoice-heading">Invoice</h3>
+    <strong id="match-invoice-ref"></strong>
+    <p id="match-invoice-amount"></p>
+    <small id="match-invoice-detail"></small>
+  </section>
+</div>
+<p>Is this the invoice the customer paid? If you’ve confirmed it, click Match to save the proposed link for export.</p><button id="queue" type="button">Match</button></div>
+</div>
+<details id="export-panel"><summary>Matches ready to download <span id="queued-count">(0)</span></summary>
+<p id="queued-list" class="evidence">No matches saved yet.</p><button id="export" type="button" class="secondary" disabled>Download proposed matches</button>
+<p id="save-status" role="status"></p><p><a id="return-after-export" href="index.html" hidden>Return to account review</a></p><p><small>Matches are saved in this browser. Download them to share with your team.</small></p><div id="undo-list"></div><details><summary>Match history</summary><ol id="link-history"></ol><button id="export-audit" class="secondary" type="button" disabled>Download link history</button></details></details>
+</section>
+</div>
+</div>
+</div>
+</main>
+<div id="tour-tip" class="tour-tip" hidden><span id="tip-copy"></span><button id="tour-next" type="button" hidden>Next</button></div>
+<script type="application/json" id="app-data"><!-- DATA --></script>
+<script type="application/json" id="linked-payments"><!-- LINKED_PAYMENTS --></script>
+<script id="operator-script">
+<!-- CSV PARSER -->
+const byId = id => document.getElementById(id);
+const providerName = value => ({PROV_A:'Provider A',PROV_B:'Provider B'})[value] ?? value;
+const rawData = byId('app-data').textContent.trim();
+const companies = rawData.startsWith('[') ? JSON.parse(rawData) : [];
+const companyIndex = new Map(companies.map(company => [company.id, company]));
+const currency = new Intl.NumberFormat('en-MX', {style:'currency',currency:'MXN',currencyDisplay:'code'});
+const storageKey = 'billpay-links-v1-' + byId('app-data').dataset.packet;
+const queue = new Map();
+let history = [];
+try {
+  const saved = JSON.parse(localStorage.getItem(storageKey) ?? '[]');
+  if (Array.isArray(saved)) history = saved;
+} catch {
+  byId('save-status').textContent = 'Browser storage is unavailable. Export links before closing this page.';
+}
+for (const event of history) {
+  if (event.action === 'APPROVED') queue.set(event.payment, event);
+  else if (event.action === 'UNDONE') queue.delete(event.payment);
+}
+
+function recordLink(action, row) {
+  history.push({...row, action, timestamp: new Date().toISOString()});
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(history));
+    byId('save-status').textContent = action === 'APPROVED' ? 'Link saved in this browser.' : 'Match undone. You can see the change in Match history.';
+  } catch {
+    byId('save-status').textContent = 'Browser storage is unavailable. Export links before closing this page.';
+  }
+}
+
+function renderSavedLinks() {
+  byId('queued-count').textContent = '(' + queue.size + ')';
+  byId('queued-list').textContent = queue.size ? '' : 'No matches saved yet.';
+  byId('export').disabled = !queue.size;
+  byId('export-audit').disabled = !history.length;
+  byId('undo-list').replaceChildren(...[...queue.values()].map(row => {
+    const line = document.createElement('p');
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'secondary';
+    button.textContent = 'Undo';
+    button.setAttribute('aria-label', 'Undo link for ' + row.payment);
+    button.addEventListener('click', () => {
+      queue.delete(row.payment);
+      recordLink('UNDONE', row);
+      clearProposal();
+      if (tourStep && row.payment === demoPayment && selected().payment?.payment_id === demoPayment) {
+        byId('invoice-id').value = 'OBL-006231';
+        setTour(4);
+      }
+      renderSavedLinks();
+    });
+    line.append(row.payment + ' → ' + row.invoice + ' ', button);
+    return line;
+  }));
+  byId('link-history').replaceChildren(...history.slice().reverse().map(event => {
+    const line = document.createElement('li');
+    line.textContent = event.action + ' · ' + event.payment + ' → ' + event.invoice + ' · ' + event.timestamp;
+    return line;
+  }));
+}
+let references = new Map();
+let proposal = null;
+let referenceSource = '';
+let tourStep = 0;
+const demoPayment = 'PAY-003351';
+
+function setTour(step) {
+  tourStep = step;
+  byId('tour').hidden = !step;
+  const steps = byId('tour-steps').querySelectorAll('li');
+  steps.forEach((item, index) => {
+    if (index + 1 === step) item.setAttribute('aria-current', 'step');
+    else item.removeAttribute('aria-current');
+  });
+  byId('tour-instruction').textContent = step ? tipText[step] : '';
+  byId('tour-next').hidden = step < 1 || step > 3;
+  for (const id of tourTargets.slice(1)) {
+    if (id === tourTargets[step]) byId(id).setAttribute('aria-describedby', 'tip-copy');
+    else byId(id).removeAttribute('aria-describedby');
+  }
+  if (step) {
+    const target = byId(tourTargets[step]);
+    target.scrollIntoView({block:'center'});
+    target.focus({preventScroll:true});
+  }
+  requestAnimationFrame(() => {
+    positionTip();
+    if (step === tourStep && step >= 1 && step <= 3) byId('tour-next').focus({preventScroll:true});
+  });
+}
+const tourTargets = [null, 'company', 'payment', 'invoice-id', 'retry', 'queue', 'export'];
+const tipText = [
+  '',
+  'This is the company whose payment you’re reviewing.',
+  'This payment already went through. Check its amount below.',
+  'The next-day report supplied this invoice reference.',
+  'Check whether this invoice belongs to the completed payment.',
+  'Review the supplier and amount. Approve if they agree.',
+  'Export the saved link, or use Undo to reverse it.'
+];
+
+function positionTip() {
+  const tip = byId('tour-tip');
+  const target = tourStep && byId(tourTargets[tourStep]);
+  if (!target || !target.getClientRects().length) {
+    tip.hidden = true;
+    return;
+  }
+  const rect = target.getBoundingClientRect();
+  if (rect.bottom < 0 || rect.top > window.innerHeight) {
+    tip.hidden = true;
+    return;
+  }
+  byId('tip-copy').textContent = tipText[tourStep];
+  tip.hidden = false;
+  const center = rect.left + rect.width / 2;
+  const left = Math.max(12, Math.min(center - tip.offsetWidth / 2, window.innerWidth - tip.offsetWidth - 12));
+  const above = rect.bottom + tip.offsetHeight + 20 > window.innerHeight;
+  tip.classList.toggle('above', above);
+  tip.style.left = left + 'px';
+  tip.style.top = (above ? rect.top - tip.offsetHeight - 9 : rect.bottom + 9) + 'px';
+  tip.style.setProperty('--tip-arrow', (center - left) + 'px');
+}
+
+window.addEventListener('resize', positionTip);
+window.addEventListener('scroll', positionTip, {passive:true});
+byId('tour-next').addEventListener('click', () => {
+  if (tourStep >= 1 && tourStep <= 3) setTour(tourStep + 1);
+});
+byId('close-tour').addEventListener('click', () => {
+  setTour(0);
+  byId('demo').focus();
+});
+
+function option(value, label) {
+  const element = document.createElement('option');
+  element.value = value;
+  element.textContent = label;
+  return element;
+}
+
+function clearProposal() {
+  proposal = null;
+  byId('proposal').hidden = true;
+  byId('status').textContent = '';
+}
+
+function visibleFlags(company) {
+  if (!company) return [];
+  return byId('filter').value === 'history' ? [...company.flags, ...company.historicalFlags] : company.flags;
+}
+
+function renderCompanyList() {
+  const mode = byId('filter').value;
+  const search = byId('search').value.trim().toUpperCase();
+  const previous = byId('company').value;
+  const list = companies.filter(company => company.id.toUpperCase().includes(search) &&
+    (mode === 'manual' ? !company.flags.length && company.manual > 0 : visibleFlags(company).length > 0) &&
+    (mode !== 'focus' || (company.band === '51-250' && ['ACTIVE', 'LAPSED'].includes(company.state))));
+  list.sort((a, b) => visibleFlags(b).length - visibleFlags(a).length || a.id.localeCompare(b.id));
+  byId('company').replaceChildren(...list.map(company => option(company.id, company.id + ' · ' + visibleFlags(company).length + ' missing')));
+  if (list.some(company => company.id === previous)) byId('company').value = previous;
+  byId('count').textContent = list.length + ' companies';
+  renderCompany();
+}
+
+function renderCompany() {
+  const company = companyIndex.get(byId('company').value);
+  byId('work').hidden = !visibleFlags(company).length;
+  byId('context').textContent = company ? [
+    company.id, company.band + ' employees', ({ACTIVE:'Recently used BillPay',LAPSED:'Stop using BillPay',IMMATURE:'Too new to assess',NOT_DUE:'Bills due in fewer than two months',INSUFFICIENT_DATA:'Incomplete invoice records'})[company.state],
+    currency.format(company.contribution) + ' April–June contribution',
+    company.manual + ' bulk transfers linked manually or without an automatic allocation'
+  ].join(' · ') : 'No companies match your search and filters.';
+  byId('payment').replaceChildren(...visibleFlags(company).map(payment =>
+    option(payment.payment_id, payment.payment_id + ' · ' + currency.format(payment.amount_mxn))));
+  renderPayment();
+}
+
+function selected() {
+  const company = companyIndex.get(byId('company').value);
+  const payment = visibleFlags(company).find(item => item.payment_id === byId('payment').value);
+  return {company, payment};
+}
+
+const invoiceSource = source => ({
+  ERP_SYNC:'Accounting system', SAT_SYNC:'Tax authority', SCHEDULE:'Scheduled in BillPay'
+})[source] ?? source;
+function selectInvoice(reference, source) {
+  byId('invoice-id').value = reference;
+  referenceSource = source;
+  byId('upload').textContent = 'Check selected invoice';
+  clearProposal();
+  byId('status').textContent = 'Invoice reference filled in. Compare it with the original payment evidence before checking it.';
+  byId('invoice-id').focus();
+}
+
+function renderInvoices() {
+  const {company,payment} = selected();
+  if (!payment) return;
+  const query = byId('invoice-search').value.trim().toUpperCase();
+  const amount = Number(payment.amount_mxn);
+  byId('compare-payment').textContent = 'Compare with transfer ' + payment.payment_id + ' · ' +
+    currency.format(amount) + ' · created ' + payment.created_at.slice(0,10);
+  const records = company.openInvoices.filter(invoice =>
+    invoice.issued_at <= payment.created_at &&
+    (!byId('exact-invoices').checked || Number(invoice.amount_mxn) === amount) &&
+    [invoice.obligation_id,invoice.supplier_id].some(ref => ref.toUpperCase().includes(query)))
+    .sort((first,second) => Math.abs(Number(first.amount_mxn) - amount) - Math.abs(Number(second.amount_mxn) - amount) ||
+      first.due_at.localeCompare(second.due_at));
+  const visible = records.slice(0,25);
+  byId('invoice-count').textContent = records.length
+    ? 'Showing ' + visible.length + ' of ' + records.length + ' open invoices issued before the transfer.'
+    : 'No open invoices meet these filters. Clear the amount filter or ask the customer for the relevant invoice.';
+  byId('invoice-records').replaceChildren(...visible.map(invoice => {
+    const row = document.createElement('tr');
+    for (const value of [invoice.obligation_id,invoice.supplier_id,currency.format(invoice.amount_mxn),
+      invoice.issued_at,invoice.due_at,invoiceSource(invoice.source)]) {
+      const cell = document.createElement('td');
+      cell.textContent = value;
+      row.append(cell);
+    }
+    const action = document.createElement('td');
+    if (Number(invoice.amount_mxn) === amount) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'secondary';
+      button.textContent = 'Use invoice';
+      button.setAttribute('aria-label','Use invoice ' + invoice.obligation_id);
+      button.addEventListener('click', () => selectInvoice(invoice.obligation_id,'INVOICE_RECORD_REVIEW'));
+      action.append(button);
+    } else {
+      action.textContent = 'Different amount';
+    }
+    row.append(action);
+    return row;
+  }));
+}
+
+byId('invoice-search').addEventListener('input',renderInvoices);
+byId('exact-invoices').addEventListener('change',renderInvoices);
+
+function renderPayment() {
+  clearProposal();
+  byId('invoice-id').value = '';
+  referenceSource = '';
+  byId('upload').textContent = 'Check invoice reference';
+  const {company,payment} = selected();
+  if (tourStep && payment?.payment_id !== demoPayment) setTour(0);
+  if (!payment) return;
+  byId('invoice-search').value = '';
+  byId('exact-invoices').checked = true;
+  renderInvoices();
+  const imported = references.get(payment.payment_id);
+  if (imported && (imported.source === 'UPLOAD_REFERENCE' || payment.provider === 'PROV_A')) {
+    byId('invoice-id').value = imported.reference;
+    byId('status').textContent = 'Invoice reference loaded. Use the button for the file it came from.';
+  }
+  const values = [
+    ['Transfer', 'Completed · ' + currency.format(payment.amount_mxn)],
+    ['Provider and funding', providerName(payment.provider) + ' · ' + (payment.funding === 'CREDIT_LINE' ? 'Credit line' : 'Own funds')],
+    ['Created and batch', payment.created_at + ' · ' + (payment.batch_id || 'No batch reference')]
+  ];
+  byId('facts').replaceChildren(...values.map(([label, value]) => {
+    const box = document.createElement('div');
+    const title = document.createElement('strong');
+    title.textContent = label;
+    box.append(title, value);
+    return box;
+  }));
+  byId('reason').textContent = 'This bulk payment went through and still needs an invoice link. Checking the invoice leaves the payment unchanged.';
+byId('retry').disabled = payment.provider !== 'PROV_A';
+const candidate = company.suggestions[payment.payment_id];
+byId('use-candidate').hidden = !candidate;
+if (candidate) {
+  const days = (Date.parse(payment.created_at.slice(0,10)) - Date.parse(candidate.due_at.slice(0,10))) / 86400000;
+  const timing = days === 0 ? 'on the due date' : Math.abs(days) + ' days ' + (days < 0 ? 'before' : 'after') + ' the due date';
+  byId('candidate-evidence').textContent = 'Suggested invoice ' + candidate.obligation_id +
+    ' · ' + currency.format(candidate.amount_mxn) + ' · supplier ' + candidate.supplier_id +
+    '. Same company, exact amount, issued before the transfer. Payment was created ' + timing +
+    '. Confirm this invoice with the customer’s Accounts Payable team or original upload before approving.';
+} else {
+  byId('candidate-evidence').textContent = 'We couldn’t suggest one invoice. Ask the customer’s Accounts Payable team which invoice or invoices this payment covered.';
+}
+}
+
+byId('use-candidate').addEventListener('click', () => {
+  const {company,payment} = selected();
+  const candidate = company?.suggestions[payment?.payment_id];
+  if (!candidate) return;
+  byId('invoice-id').value = candidate.obligation_id;
+  referenceSource = 'SUGGESTED_INVOICE_REVIEW';
+  byId('upload').textContent = 'Check suggested invoice';
+  clearProposal();
+  byId('status').textContent = 'Reference added. Confirm it with the customer or their original upload.';
+  byId('invoice-id').focus();
+});
+function checkReference(source) {
+  clearProposal();
+  const {company, payment} = selected();
+  if (!payment) return;
+  const ref = byId('invoice-id').value.trim().toUpperCase();
+  if (!ref) {
+    byId('status').textContent = 'Enter an invoice reference or choose one from the company’s invoices.';
+    byId('invoice-id').focus();
+    return;
+  }
+  const invoice = company.candidates.find(row => row.obligation_id.toUpperCase() === ref &&
+    Math.round(Number(row.amount_mxn) * 100) === Math.round(Number(payment.amount_mxn) * 100));
+  if (queue.has(payment.payment_id) || [...queue.values()].some(row => row.invoice === ref)) {
+    byId('status').textContent = 'This payment or invoice is already in a saved match. Review Matches ready to download.';
+    return;
+  }
+  if (!invoice || invoice.issued_at > payment.created_at) {
+    byId('status').textContent = 'We couldn’t find an open invoice with that reference and amount for this company. Check the invoice reference in your report. Ask the customer’s Accounts Payable team to review partial payments or payments that cover several invoices.';
+    return;
+  }
+  proposal = {payment: payment.payment_id, invoice: invoice.obligation_id, company: company.id, amount: payment.amount_mxn, source: referenceSource || source};
+  byId('match-payment-ref').textContent = payment.payment_id;
+  byId('match-payment-amount').textContent = currency.format(payment.amount_mxn);
+  byId('match-payment-date').textContent = 'Created ' + payment.created_at.slice(0,10);
+  byId('match-invoice-ref').textContent = invoice.obligation_id;
+  byId('match-invoice-amount').textContent = currency.format(invoice.amount_mxn);
+  byId('match-invoice-detail').textContent = 'Supplier ' + invoice.supplier_id + ' · Due ' + invoice.due_at;
+  byId('proposal').hidden = false;
+  if (tourStep && payment.payment_id === demoPayment) {
+    setTour(5);
+  }
+}
+
+byId('intake').addEventListener('change', async () => {
+  const file = byId('intake').files[0];
+  if (!file) return;
+  const source = byId('intake-type').value;
+  byId('intake-status').textContent = '';
+  try {
+    const rows = parseCsv(await file.text());
+    const loaded = new Map();
+    for (const row of rows) {
+      const payment = row.payment_id?.trim().toUpperCase();
+      const reference = row.invoice_reference?.trim().toUpperCase();
+      if (!payment || !reference || loaded.has(payment)) {
+        throw new Error('Each row needs a unique payment_id and an invoice_reference.');
+      }
+      loaded.set(payment, {reference, source});
+    }
+    if (!loaded.size) throw new Error('The file has no reference rows.');
+    references = loaded;
+    renderPayment();
+    byId('intake-status').textContent = loaded.size + ' references loaded from ' + byId('intake-type').selectedOptions[0].textContent + '.';
+  } catch (error) {
+    byId('intake-status').textContent = 'Could not load this file. ' + error.message;
+  } finally {
+    byId('intake').value = '';
+  }
+});
+byId('filter').addEventListener('change', renderCompanyList);
+byId('search').addEventListener('input', renderCompanyList);
+byId('company').addEventListener('change', renderCompany);
+byId('payment').addEventListener('change', renderPayment);
+byId('invoice-id').addEventListener('input', () => { referenceSource = ''; byId('upload').textContent = 'Check invoice reference'; clearProposal(); });
+byId('upload').addEventListener('click', () => checkReference('UPLOAD_REFERENCE'));
+byId('retry').addEventListener('click', () => checkReference('PROVIDER_A_NEXT_DAY_REPLAY'));
+byId('queue').addEventListener('click', () => {
+  if (!proposal) return;
+  queue.set(proposal.payment, proposal);
+  recordLink('APPROVED', proposal);
+  const advanceTour = tourStep && proposal.payment === demoPayment;
+  clearProposal();
+  byId('status').textContent = 'Proposed match saved. You can download it now.';
+  renderSavedLinks();
+  byId('export-panel').open = true;
+  if (advanceTour) setTour(6);
+});
+function downloadRows(filename, columns, rows) {
+  const escape = value => '"' + String(value).replaceAll('"', '""') + '"';
+  const body = [columns.join(','), ...rows.map(row => row.map(escape).join(','))].join('\n');
+  const url = URL.createObjectURL(new Blob([body + '\n'], {type:'text/csv'}));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = filename;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+const linkColumns = ['company_id','payment_id','obligation_id','allocated_mxn','evidence_source'];
+const linkFields = row => [row.company,row.payment,row.invoice,row.amount,row.source];
+byId('export').addEventListener('click', () => {
+  const selectedProposal = queue.get(requestedPayment);
+  const rows = requestedPayment ? (selectedProposal?.company === requestedCompany ? [selectedProposal] : []) : [...queue.values()];
+  if (!rows.length) {
+    byId('save-status').textContent = 'Click Match before exporting this link.';
+    return;
+  }
+  downloadRows('approved_link_proposals.csv', linkColumns, rows.map(linkFields));
+  if (requestedPayment) {
+    exportedRequested = true;
+    updateReturnLink();
+    byId('return-after-export').hidden = false;
+    byId('return-after-export').focus();
+    byId('save-status').textContent = 'Proposed link exported. Return to ' + requestedCompany + ' to finish the account review.';
+  }
+});
+byId('export-audit').addEventListener('click', () =>
+  downloadRows('link_audit.csv', ['action','timestamp',...linkColumns],
+    history.map(row => [row.action,row.timestamp,...linkFields(row)])));
+renderSavedLinks();
+const demo = companyIndex.get('CMP-10056')?.flags.some(payment => payment.payment_id === 'PAY-003351');
+if (demo) {
+  byId('demo-start').hidden = false;
+  byId('demo').addEventListener('click', () => {
+    byId('filter').value = 'all';
+    byId('search').value = 'CMP-10056';
+    renderCompanyList();
+    byId('company').value = 'CMP-10056';
+    renderCompany();
+    byId('payment').value = 'PAY-003351';
+    renderPayment();
+    byId('invoice-id').value = 'OBL-006231';
+if (queue.has(demoPayment)) {
+      byId('export-panel').open = true;
+      setTour(6);
+    } else {
+      setTour(1);
+    }
+  });
+}
+byId('source-help').hidden = rawData.startsWith('[');
+byId('operator-layout').hidden = !rawData.startsWith('[');
+const handoff = new URLSearchParams(window.location.search);
+const requestedCompany = handoff.get('company');
+const requestedPayment = handoff.get('payment');
+let exportedRequested = false;
+function updateReturnLink() {
+  if (!requestedCompany) return;
+  const params = new URLSearchParams({company:requestedCompany});
+  for (const name of ['population','mode','state']) if (handoff.has(name)) params.set(name,handoff.get(name));
+  if (exportedRequested) params.set('exported',requestedPayment);
+for (const id of ['back-to-account','return-from-payment','return-after-export']) {
+  byId(id).textContent = 'Back to ' + requestedCompany;
+  byId(id).href = 'index.html?' + params + window.location.hash;
+}
+}
+if (requestedCompany) {
+  byId('search').value = requestedCompany;
+  const company = companyIndex.get(requestedCompany);
+  if (company?.historicalFlags.some(row => row.payment_id === requestedPayment)) byId('filter').value = 'history';
+  else if (company && !company.flags.length) byId('filter').value = company.historicalFlags.length ? 'history' : 'manual';
+}
+renderCompanyList();
+updateReturnLink();
+if (requestedPayment) {
+  byId('operator-workspace').setAttribute('data-handoff','');
+  byId('company-picker').hidden = true;
+  byId('demo-start').hidden = true;
+  byId('payment-picker').hidden = true;
+  byId('return-from-payment').hidden = false;
+  byId('evidence-heading').textContent = 'Check invoice for ' + requestedPayment;
+  const company = companyIndex.get(requestedCompany);
+  const payment = visibleFlags(company).find(row => row.payment_id === requestedPayment);
+  byId('handoff-status').hidden = false;
+  if (payment) {
+    byId('company').value = requestedCompany;
+    renderCompany();
+    byId('payment').value = requestedPayment;
+    renderPayment();
+    byId('handoff-status').textContent = 'Opened ' + requestedPayment + ' from the account review.';
+    if (queue.get(requestedPayment)?.company === requestedCompany) {
+      byId('export-panel').open = true;
+      byId('export').focus();
+    } else byId('invoice-id').focus();
+  } else {
+    const linkedData = byId('linked-payments').textContent.trim();
+    const linked = linkedData.startsWith('[') ? JSON.parse(linkedData) : [];
+    const alreadyLinked = linked.some(([id,payment]) => id === requestedCompany && payment === requestedPayment);
+    byId('work').hidden = true;
+    byId('handoff-status').textContent = alreadyLinked
+      ? requestedPayment + ' already has an invoice link in the underlying payment records. Return to the account review.'
+      : requestedPayment + ' is unavailable for invoice checking. Confirm the company and payment in the account review.';
+  }
+}
+if (!rawData.startsWith('[')) {
+  byId('count').textContent = 'This is the source template. Open the generated output/index.html to load the case data.';
+}
+</script>
+<script>
+/* Cross-site links. The memo and this app can live in different places. Either
+   edit MEMO_URL below, or open the app once with ?memo=<url of the memo page>
+   and this tab remembers it. The default keeps the repo layout working offline. */
+const MEMO_URL = '../../billpay-explained.html';
+
+(() => {
+  const safe = value => {
+    value = (value ?? '').trim();
+    if (!value) return null;
+    try {
+      const url = new URL(value, location.href);
+      return ['http:', 'https:', 'file:'].includes(url.protocol) ? url.href : null;
+    } catch { return null; }
+  };
+  const store = 'billpay-memo-url';
+  let supplied = safe(new URLSearchParams(location.search).get('memo'));
+  if (supplied) { try { sessionStorage.setItem(store, supplied); } catch {} }
+  else { try { supplied = safe(sessionStorage.getItem(store)); } catch {} }
+  const base = new URL(supplied ?? MEMO_URL, location.href);
+  const here = location.href.split(/[?#]/)[0].replace(/[^/]*$/, '');
+  for (const link of document.querySelectorAll('[data-memo]')) {
+    try {
+      const url = new URL(link.dataset.memo, base);
+      if (supplied) url.searchParams.set('app', here);
+      link.href = url.href;
+    } catch { /* keep the relative href written in the markup */ }
+  }
+})();
+</script>
+</body>
+</html>
