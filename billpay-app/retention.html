@@ -70,12 +70,30 @@ input[type=checkbox]{min-height:0;vertical-align:middle;margin-right:5px;accent-
 .pilot-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:15px 0 0;padding-top:12px;border-top:1px solid var(--line)}
 .pilot-stats dt{color:var(--muted);font-size:.875rem}.pilot-stats dd{margin:2px 0 0;font-weight:700;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
 #pilot-size-rows + p{margin-bottom:0}
+
+header{background:radial-gradient(ellipse at 88% 8%,#153852 0%,transparent 56%),linear-gradient(135deg,#050d19,#0b192b);color:#f8fbff;border:1px solid #233850;border-radius:19px}
+header p{color:#cdd9e7}
+header .case-author{margin:0 0 6px;color:#a5f079;font-weight:750}
+header nav a{color:#e6eef9;text-decoration:none;border-radius:999px;background:#1d2c40;padding:8px 13px;border:1px solid #36465b;max-width:100%;overflow-wrap:anywhere}
+header nav a:hover{background:#30435b}
+header nav a.case-primary{background:#a5f079;color:#102119;border-color:#a5f079;font-weight:750}
+header nav a.case-primary:hover{background:#c0ffa1}
+header nav a:focus-visible{outline:2px solid #a5f079;outline-offset:3px}
+
+body{background:#edf2f7}.card{min-width:0;border-color:#d8e2eb}
+header nav{gap:8px 10px;margin-bottom:14px}
+header nav strong{flex:1 0 125px}
+.controls>*{min-width:0;max-width:100%}.controls select{width:100%;max-width:100%}
+.primary{background:#a5f079;border-color:#7ebc59;color:#102119}
+.pilot-card{background:#f3f7fb}.pilot-fill{background:#456f98}.pilot-fill.outside{background:#679833}
+@media(max-width:600px){header{padding:19px}header nav strong{flex-basis:100%}.controls>div{flex:1 1 100%}.charts{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
 <main>
-<header><nav aria-label="Workspace"><strong>Clara BillPay</strong><a href="../../billpay-explained.html#decision" data-memo="#decision">Decision memo ↗</a><a href="../../billpay-explained.html#retention" data-memo="#retention">Retention funnel ↗</a><a href="reconciliation.html">Bulk reconciliation</a><a href="company_review.csv" download>Download company review</a></nav>
-<p class="provenance">Candidate case submission for Clara’s Product Lead role. All companies and figures come from Clara’s fictional case packet.</p>
+<header><nav aria-label="Workspace"><strong>Clara BillPay</strong><a href="../../billpay-explained.html#decision" data-memo="#decision" class="case-primary">Decision memo</a><a href="../../billpay-explained.html#retention" data-memo="#retention">Retention funnel</a><a href="reconciliation.html">Bulk reconciliation</a><a href="company_review.csv" download>Download company review</a></nav>
+<p class="case-author">Christofer Arce</p>
+<p class="provenance">Product Lead case study using Clara’s fictional data.</p>
 <h1>Retention investigation</h1><p>See which companies stopped paying through BillPay, what the records show, and what to ask next.</p></header>
 <section class="card" aria-labelledby="dashboard">
 <h2 id="dashboard">BillPay activity</h2>

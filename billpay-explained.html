@@ -84,21 +84,35 @@ header nav a:hover,header nav a:focus-visible{color:#fff}
 .financial-card ul{padding-left:1.15em;margin:8px 0 0}
 .financial-card li+li{margin-top:6px}
 @media(max-width:660px){.financial-cards{grid-template-columns:1fr}}
+
+header{background:radial-gradient(ellipse at 88% 8%,#153852 0%,transparent 56%),linear-gradient(135deg,#050d19,#0b192b);color:#f8fbff;border:1px solid #233850;border-radius:19px}
+header p{color:#cdd9e7}
+header .case-author{margin:0 0 6px;color:#a5f079;font-weight:750}
+header nav a{color:#e6eef9;text-decoration:none;border-radius:999px;background:#1d2c40;padding:8px 13px;border:1px solid #36465b;max-width:100%;overflow-wrap:anywhere}
+header nav a:hover{background:#30435b}
+header nav a.case-primary{background:#a5f079;color:#102119;border-color:#a5f079;font-weight:750}
+header nav a.case-primary:hover{background:#c0ffa1}
+header nav a:focus-visible{outline:2px solid #a5f079;outline-offset:3px}
+
+:root{--ink:#172639;--muted:#506376;--line:#d8e2eb;--paper:#edf2f7;--green:#245449}
+header h1{font:750 clamp(2.3rem,7vw,4.2rem)/1.03 system-ui,sans-serif;letter-spacing:-.055em}
+header nav{display:flex;flex-wrap:wrap;gap:8px}
+.flow div,.options article{background:#f8fbfe}
 </style>
 </head>
 <body>
 <main>
 <header>
-<p>CLARA · PRODUCT LEAD CASE</p>
-<p class="provenance">A candidate submission for Clara’s Product Lead role, Payments Mexico. Every figure comes from the fictional data packet Clara supplies with the case — none of it is real Clara data.</p>
+<p class="case-author">Christofer Arce</p>
+<p class="provenance">Payments Mexico product lead case study using Clara’s fictional data.</p>
 <h1>What happened to BillPay?</h1>
 <p>Clara’s dashboard says many customers stopped paying through BillPay. Your job is to find out why, estimate how much Clara could earn by addressing it, and decide what the team should build over the next two quarters.</p>
 <nav aria-label="Case deliverables">
-<a href="#decision">Decision analysis</a>
+<a href="#decision" class="case-primary">Decision analysis</a>
 <a href="decision-memo.html">One-page memo</a>
 <a href="decision-memo.pdf">Download PDF</a>
-<a href="billpay-app/output/index.html" data-app="index.html">Retention investigation app ↗</a>
-<a href="billpay-app/output/company_review.csv" data-app="company_review.csv">company_review.csv ↓</a>
+<a href="billpay-app/output/index.html" data-app="index.html">Retention investigation app</a>
+<a href="billpay-app/output/company_review.csv" data-app="company_review.csv">Download company review</a>
 </nav>
 </header>
 
