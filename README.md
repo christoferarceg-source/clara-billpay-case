@@ -9,7 +9,7 @@ are inactive. Most of that is not churn, and the part that is, is not about pric
 
 | | | |
 |---|---|---|
-| 📄 **Decision memo** | What is happening, what it is worth, and the two-quarter bet | **[Open the memo →](https://christoferarceg-source.github.io/clara-billpay-case/)** |
+| 📄 **Decision memo** | What is happening, what it is worth, and the two-quarter bet | **[One-page memo (PDF)](decision-memo.pdf) · [Web version](decision-memo.html) · [Detailed analysis](billpay-explained.html)** |
 | 🔎 **Retention app** | The tool a CS or Product reviewer uses to work a flagged account | **[Open the app →](https://christoferarceg-source.github.io/clara-billpay-case/billpay-app/output/index.html)** |
 
 They link to each other, so you can start from either one.
@@ -54,7 +54,7 @@ and the audit history all download as CSV. The five-column deliverable is there 
    MXN 238.8M of last quarter's bills outside BillPay, at a 73.7% median share. The
    240 lapsed are at 0.3% — abandonment, not decay.
 
-**What we are not losing to.** 99.2% of contribution is the financing fee: MXN 10.43M
+**What we are not losing to.** 99.2% of revenue is the financing fee: MXN 10.43M
 against MXN 0.08M of SPEI fees. On an average payment of MXN 94,354 the MXN 9 is 0.01% of
 the amount. The offer cohort averages MXN 3,241 of lifetime contribution against
 MXN 10,667 forgiven each.

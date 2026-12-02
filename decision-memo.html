@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BillPay Mexico decision memo</title>
+<style>
+@page { size: Letter; margin: .52in; }
+* { box-sizing: border-box; }
+body { max-width: 7.46in; margin: 32px auto; padding: 0 16px; font: 16px/1.42 system-ui, sans-serif; color: #182826; }
+h1 { margin: 0 0 12px; font-size: 2rem; line-height: 1.14; letter-spacing: -.035em; }
+h2 { margin: 12px 0 3px; font-size: 1.05em; color: #246052; }
+p { margin: 0 0 6px; }
+table { width: 100%; border-collapse: collapse; margin: 7px 0; }
+th, td { border-bottom: 1px solid #afc2bb; padding: 5px 7px; text-align: left; vertical-align: top; }
+th { color: #246052; }
+footer { margin-top: 10px; color: #435753; }
+@media print { body { margin: 0; padding: 0; font-size: 10pt; line-height: 1.28; } h1 { font-size: 22pt; } table { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<main>
+<h1>BillPay Mexico<br>Test whether easier matching wins back spend</h1>
+<p><strong>Decision.</strong> Fund Option F in Q1 for MXN 264k. Use Q2 to act on the experiment. Defer the financing offer, ERP integration, provider migration, and collections pilot.</p>
+
+<h2>What happened and what it is worth</h2>
+<p>The month-five drop lines up with the 120-day financing offer ending. At the same tenure, December retention was 47.7% and January was 84.4%. Acquisition channel also changed, so this comparison cannot isolate the offer’s effect. Of 454 dashboard-inactive accounts, 240 met the case’s lapsed definition. The other 214 were still paying in the longer window (94), had few bills due (90), or had incomplete invoice coverage (30).</p>
+<p>BillPay contributed MXN 7.79M in April–June. Active customers paid MXN 238.8M in bills elsewhere. At the observed 0.93% contribution yield, each MXN 1M shifted to BillPay is worth about MXN 9.3k, assuming today’s funding mix.</p>
+
+<h2>Who chooses BillPay</h2>
+<p>Small-business owners buy for cash flexibility. Outside accountants often run payments. At larger companies, controllers buy and accounts-payable analysts use it. Banks offer cheap SPEI and ERPs prepare and reconcile payment files. BillPay combines supplier payments, invoice linkage, approvals, and credit. That combination earns repeat use when it saves work at month-end.</p>
+
+<h2>Six-month incremental contribution, in MXN</h2>
+<table>
+<thead><tr><th scope="col">Scenario and assumptions</th><th scope="col">Contribution</th><th scope="col">Cost</th><th scope="col">Net</th></tr></thead>
+<tbody>
+<tr><td><strong>F · Retention.</strong> Treat half of 40 lapsed bulk users, assuming half of their MXN 94M quarterly outside spend. Recover 25% for two full quarters at 0.93% yield. The 19 active accounts are a separate test, with upside excluded here.</td><td>219k</td><td>264k</td><td>−45k</td></tr>
+<tr><td><strong>C · Collections.</strong> Ramp linearly to MXN 9M/month in month six across 25 firms. All-new volume yields 0.3% collections fees plus about MXN 550/month in net SPEI fees at full scale. If it replaces existing volume, subtract about MXN 251k of baseline contribution over six months.</td><td>83k if all new</td><td>598k</td><td>−515k if all new</td></tr>
+</tbody>
+</table>
+<p>Retention breaks even near 30% recovery in the treated group under these assumptions. A slower ramp lowers returns. Collections fees are untested. Lending needs 6–10 weeks for the credit-policy change, so the pilot starts with own funds.</p>
+
+<h2>What would change the decision</h2>
+<p>Q1 uses 8 of 36 engineer-weeks, 1 of 6 design-weeks, 10 CS hours and MXN 40k external spend. Randomize within the active and lapsed groups. At 90 days, measure automatic matching, BillPay share and incremental contribution against controls. Fund Option A stage 1 in Q2 (12 engineer-weeks) if share improves by at least 8 percentage points, matching improves, and contribution supports the build. Stop the matching bet below 3 points. Between those thresholds, gather more evidence. Reserve remaining capacity.</p>
+<p>Matching friction is plausible, but the packet cannot establish causality. Matching time is consent-limited, some due dates are inferred, and the exit survey is self-selected. With small test groups, report uncertainty alongside the observed lift.</p>
+</main>
+<footer>Source: Payments Mexico case packet, eight CSVs and Annexes 1–7. Costs include engineering at MXN 28k/week plus external spend.</footer>
+</body>
+</html>

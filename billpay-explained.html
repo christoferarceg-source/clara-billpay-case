@@ -94,7 +94,9 @@ header nav a:hover,header nav a:focus-visible{color:#fff}
 <h1>What happened to BillPay?</h1>
 <p>Clara’s dashboard says many customers stopped paying through BillPay. Your job is to find out why, estimate how much Clara could earn by addressing it, and decide what the team should build over the next two quarters.</p>
 <nav aria-label="Case deliverables">
-<a href="#decision">Decision memo</a>
+<a href="#decision">Decision analysis</a>
+<a href="decision-memo.html">One-page memo</a>
+<a href="decision-memo.pdf">Download PDF</a>
 <a href="billpay-app/output/index.html" data-app="index.html">Retention investigation app ↗</a>
 <a href="billpay-app/output/company_review.csv" data-app="company_review.csv">company_review.csv ↓</a>
 </nav>
@@ -116,15 +118,13 @@ header nav a:hover,header nav a:focus-visible{color:#fff}
 
 <section>
 <h2>How Clara helps the team pay that bill</h2>
-<p>Clara’s Mexico release notes describe the steps an accounts payable analyst takes when paying a supplier.</p>
+<p>The case packet describes four steps in BillPay.</p>
 <ol>
-<li><strong>Add the supplier.</strong> Upload recipients together or add one by hand. Clara validates the bank account number (CLABE) and other details.</li>
-<li><strong>Create the payment.</strong> Pick the supplier, enter the amount and payment description, and attach the invoice when applicable.</li>
-<li><strong>Choose how to fund it.</strong> Use company funds or pay the supplier now with Clara’s credit line and pay Clara later. The release describes daily or fixed financing fees and shows the price before confirmation.</li>
-<li><strong>Get approval and send.</strong> Clara notifies the configured approvers, sends the SPEI transfer after approval, and provides proof of payment.</li>
+<li><strong>Connect obligations.</strong> Clara receives supplier invoices through SAT or ERP connections. Companies can also add scheduled obligations.</li>
+<li><strong>Create a payment.</strong> Pay one supplier, select an invoice, upload a bulk file, or schedule a payment. Use company funds or Clara credit.</li>
+<li><strong>Send the transfer.</strong> One of two providers moves the money through SPEI.</li>
+<li><strong>Link the payment.</strong> Clara uses the invoice reference when available. Otherwise the matcher tries to link the payment, and the customer can review it manually.</li>
 </ol>
-<p>Bill Pay also handles recurring services such as electricity and rent. Bulk recipient setup reduces the work of adding suppliers. After the transfer, the finance team still needs to know which invoices it paid. That’s where the case’s reconciliation question begins.</p>
-<p class="muted">Use the case packet’s fictional pricing and promotion rules for the financial analysis. The release notes describe the public product.</p>
 </section>
 
 <section>
@@ -267,7 +267,7 @@ header nav a:hover,header nav a:focus-visible{color:#fff}
 <p><strong>3. The real gap is how much of each customer’s bills we handle, not how many customers we keep.</strong> Our 540 active companies paid <strong>MXN 238.8M</strong> of their April–June bills somewhere other than BillPay. The typical one sends us about three quarters of its bills and pays the rest elsewhere. The 240 who stopped are down at 0.3%: they did not drift away, they left altogether, which makes winning them back the harder and smaller job. Customers who stayed send almost as much money elsewhere as the ones who left — and we do not have to sell to them again.</p>
 
 <h3>What it is worth</h3>
-<p>BillPay made <strong>MXN 7.79M</strong> in contribution in April–June — what is left after the costs that move with each payment. In the same three months, <strong>MXN 647.9M</strong> of bills we could have handled were paid somewhere else. Every MXN 100 that does go through BillPay leaves us about 93 centavos. So there is one number that prices every option on the table: <strong>winning one more percent of those bills is worth about MXN 60k a quarter.</strong> Option F costs the equivalent of 4.4 percent won for a single quarter, or 2.2 percent held across both.</p>
+<p>BillPay made <strong>MXN 7.79M</strong> in contribution in April–June — what is left after the costs that move with each payment. In the same three months, <strong>MXN 647.9M</strong> of bills we could have handled were paid somewhere else. Every MXN 100 that does go through BillPay leaves us about 93 centavos. So there is one number that prices every option on the table: <strong>winning one more percent of those bills is worth about MXN 60k a quarter.</strong> That figure sizes the portfolio opportunity. The experiment economics below use the smaller group we would actually treat.</p>
 
 <h3>What I have ruled out</h3>
 <ul>
@@ -278,7 +278,7 @@ header nav a:hover,header nav a:focus-visible{color:#fff}
 
 <h3>What the data cannot tell me</h3>
 <p><strong>Whether the matching work is what pushes customers away.</strong> If you compare bulk-file customers who keep hitting matching problems with those who do not, both send us a shrinking share of their bills at about the same rate. I can describe why the matching work would drive someone out, but I cannot show it. That one gap is the whole reason for Option F. <strong>The offer comparison is tangled up with how customers were sold to.</strong> Companies referred by accounting firms were never allowed the offer, and they are the only group we can compare against at the same age. So the MXN 3,241 against MXN 23,528 shows a direction, not a clean measurement. <strong>The exit survey does not prove it is price.</strong> We sent it 774 times to 521 companies and got 58 anonymous answers, from whoever felt like replying, and 240 companies were asked more than once. <strong>We only know how long matching takes for the 417 companies</strong> that agreed to be measured. Those customers spent 30,711 minutes on it in April–June, about an hour and a half each, three months running. That is what this problem costs the customer — measured on a quarter of our base. <strong>Some due dates are worked out, not given.</strong> A CFDI has no due-date field, so where one is missing we read the payment terms off the invoice. That means “no bills due” rests on our record of what a customer owed, not theirs.</p>
-<p class="muted"><strong>Assumptions.</strong> I took the Annex 1 rule order literally and resolved the open cases as follows: a company with no coverage record at all counts as incomplete; the 30-day activity window is June 6 to July 5, 2026; allocations and settlements recorded in July are used as the packet presents them; contribution is the recorded <code>contribution_mxn</code>, not recomputed from prices. The 0.93% yield is April–June contribution over settled BillPay volume and assumes recovered spend is financed at the same 62.6% rate as today. Recovery shares in the comparison below are stated, not measured. Product context from Clara’s public release notes is kept out of the financial analysis, which uses only the packet.</p>
+<p class="muted"><strong>Assumptions.</strong> I took the Annex 1 rule order literally and resolved the open cases as follows: a company with no coverage record at all counts as incomplete; the 30-day activity window is June 6 to July 5, 2026; allocations and settlements recorded in July are used as the packet presents them; contribution is the recorded <code>contribution_mxn</code>, not recomputed from prices. The 0.93% yield is April–June contribution over settled BillPay volume and assumes recovered spend is financed at the same 62.6% rate as today. Recovery shares in the comparison below are stated, not measured.</p>
 
 <h3>The bet, and what it costs against capacity</h3>
 <p>Option F uses 8 of the 36 engineer-weeks we have in Quarter 1, and 8 of the 72 across both, with 24 already going to maintenance. <strong>I am leaving the rest unspent on purpose.</strong> What we learn in Quarter 1 tells us whether it should go to the matching build in Option A, to winning more of our active customers’ bills, or somewhere else. Choosing now is the exact decision this memo is asking to hold off on. If the result comes in early, stage 1 of Option A is 12 engineer-weeks and still fits in Quarter 2.</p>
@@ -288,9 +288,9 @@ header nav a:hover,header nav a:focus-visible{color:#fff}
 <div class="financial-cards">
   <article class="financial-card financial-card-priority">
     <h4>F · Retention experiment</h4>
-    <p class="financial-cost"><strong>MXN 264k</strong> <span>all-in cost · pays for itself at 2.2% more of their bills</span></p>
+    <p class="financial-cost"><strong>MXN 264k</strong> <span>all-in cost · MXN 219k illustrative six-month contribution</span></p>
     <ul>
-      <li>The 40 mid-sized bulk-file customers who stopped paid <strong>MXN 94.0M</strong> of bills elsewhere last quarter. Winning back a quarter of that is worth about <strong>MXN 219k a quarter</strong>.</li>
+      <li>The 40 mid-sized bulk-file customers who stopped paid <strong>MXN 94.0M</strong> of bills elsewhere last quarter. Assume half that volume is assigned to treatment, 25% is recovered for two full quarters, and the 0.93% yield holds. That yields about <strong>MXN 219k over six months</strong>, or MXN 45k below cost. Recovery of about 30% breaks even under those assumptions. The active group is separate and its upside is excluded.</li>
       <li>The 19 customers still paying us but sending more elsewhere every month earned us <strong>MXN 484,480</strong> in April–June. They are the group to test on, because we do not have to win them back first.</li>
       <li>How much room there is: the old bulk file matches 80.5% of its 2,723 payments to an invoice by itself. The new template, which carries the invoice number, matches 98.7% — but only 76 payments have used it, and those customers chose to try it. So about 18 points of room, as a lead worth testing rather than a result. <a href="billpay-app/output/index.html?company=CMP-10041" data-app="index.html?company=CMP-10041">CMP-10041 is the worked example</a>: 18 bills paid elsewhere and three settled bulk transfers still unlinked.</li>
     </ul>
@@ -301,7 +301,7 @@ header nav a:hover,header nav a:focus-visible{color:#fff}
     <ul>
       <li>MXN 9M a month of supplier payments through BillPay earns us about <strong>MXN 84k a month</strong> today, because 62.6% of what we move is financed on the credit line.</li>
       <li>Paid for with money the customer has collected instead of our credit line, that same MXN 9M earns only the transfer fee minus what the provider charges — about <strong>MXN 550 a month</strong>.</li>
-      <li>The 0.3% collection fee brings in <strong>MXN 27k a month</strong>, under a third of what it replaces. <strong>Option C only makes money if that MXN 9M is business we do not already have.</strong></li>
+      <li>The 0.3% collection fee brings in <strong>MXN 27k a month</strong>, under a third of what it replaces. <strong>Under a linear ramp to MXN 9M/month at the end of month six, that is about MXN 83k in six-month contribution if all volume is incremental and the fee holds, or MXN 515k below cost. Full displacement would subtract roughly MXN 251k in baseline contribution.</strong></li>
     </ul>
   </article>
 </div>
@@ -357,14 +357,14 @@ header nav a:hover,header nav a:focus-visible{color:#fff}
       </tbody>
     </table>
   </div>
-  <p><small>The squad has 72 engineer-weeks available across two quarters, up to 36 per quarter, with 24 of the 96 total already committed to maintenance. The cost comparison excludes designer and Customer Success time. Payback is stated against MXN 60k of contribution per quarter per point of BillPay share on the MXN 647.9M of April–June bills paid outside BillPay.</small></p>
+  <p><small>The squad has 72 engineer-weeks available across two quarters, up to 36 per quarter, with 24 of the 96 total already committed to maintenance. The cost comparison excludes designer and Customer Success time. The portfolio opportunity and the experiment scenario use the same observed yield. The experiment scenario applies it only to the treated lapsed group.</small></p>
 </details>
 
 <h3>Approve now, and what would change my mind</h3>
 <p>Split the 19 still-paying customers and the 40 who stopped into test and comparison groups separately — one is about winning more of their bills, the other about getting them back, and they will not move at the same speed. Measure how often someone has to link a payment by hand first, then the share of bills coming through BillPay, then the extra contribution against the comparison group. Here is what I am committing to in advance, read at 90 days:</p>
 <ul>
-  <li><strong>Fund stage 1 of Option A</strong> if the test group sends us at least 8% more of their bills than the comparison group. Stage 1 is 12 engineer-weeks and fits inside Quarter 2.</li>
-  <li><strong>Drop the matching idea below 3%</strong>, even if people are linking fewer payments by hand. That result would mean the extra work is real but is not what decides where a customer pays, and the money should go instead to winning more of our active customers’ bills.</li>
+  <li><strong>Fund stage 1 of Option A</strong> if the test group’s BillPay share is at least 8 percentage points above the comparison group, automatic matching improves, and contribution supports the build. Stage 1 is 12 engineer-weeks and fits inside Quarter 2.</li>
+  <li><strong>Drop the matching idea below a 3-point lift</strong>, even if people are linking fewer payments by hand. Gather more evidence between the two thresholds. A smaller lift would put the next investment toward winning more of our active customers’ bills.</li>
   <li><strong>Look at Option D again</strong> only for a group matched on both age <em>and</em> how they were sold to, that earns back its own discount. Today’s comparison cannot separate those two things.</li>
   <li><strong>Look at Option C again</strong> once Lending ships the credit-policy change and one real customer has agreed to pay a collection fee, so the 0.3% stops being a guess.</li>
   <li><strong>Do not build the plan around Provider A’s six-week promise.</strong> They have missed two before, by four weeks and by nine. Stage 1 works off the next-day file they already send us.</li>
@@ -372,7 +372,7 @@ header nav a:hover,header nav a:focus-visible{color:#fff}
 <p>If we cannot get the measurement in place inside Quarter 1, the smaller version is the retention view and the matching numbers without a comparison group. That means we can still size who is affected but can no longer say the change caused anything — and I would say exactly that, rather than report an improvement I cannot stand behind.</p>
 </section>
 <footer>
-<small>Based on the Clara Product Lead case, Payments Mexico, and <a href="https://www.clara.com/es-mx/product-releases/bill-pay">Clara’s Bill Pay release notes</a>. The companies above are examples created for this walkthrough. We’ll use the case CSVs to measure how common each pattern is.</small></footer>
+<small>Based on the Clara Product Lead case packet, Payments Mexico. The companies above are examples created for this walkthrough. We’ll use the case CSVs to measure how common each pattern is.</small></footer>
 </main>
 <script>
 /* Cross-site links. The memo and the app can live in different places. Either
