@@ -77,6 +77,17 @@ input[type=checkbox]{min-height:0;vertical-align:middle;margin-right:5px;accent-
 <button id="all-accounts" type="button">Explore all companies</button>
 </div>
 </section>
+<section class="card" aria-labelledby="pilot-size-title">
+<h2 id="pilot-size-title">Bulk payment pilot by company size</h2>
+<p class="muted">April to June 2026. The pilot group includes companies classified as active with at least one settled bulk payment in this period.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Pilot payment figures by company size">
+<table>
+<thead><tr><th scope="col">Company size</th><th scope="col">Companies</th><th scope="col">Bills with known channel</th><th scope="col">Bills paid outside BillPay</th><th scope="col">BillPay payment volume</th><th scope="col">BillPay payments</th><th scope="col">Average payment</th></tr></thead>
+<tbody id="pilot-size-rows"></tbody>
+</table>
+</div>
+<p class="muted">Bill totals use invoice due dates. Payment figures use settled BillPay transfers created in the same period, across all payment methods. The average is total payment volume divided by the number of payments.</p>
+</section>
 <div class="charts">
 <section class="card" aria-labelledby="cohort-title">
 <h2 id="cohort-title">How many companies keep paying?</h2>
@@ -176,7 +187,7 @@ input[type=checkbox]{min-height:0;vertical-align:middle;margin-right:5px;accent-
 <!-- EXTERNAL_MODULE -->
 <!-- INLINE_MATCH -->
 const byId = id => document.getElementById(id);
-const {accounts, cohorts, suggestions, invoiceCandidates, companyInvoices, paymentPacket} = JSON.parse(byId('account-data').textContent);
+const {accounts, pilotByBand, cohorts, suggestions, invoiceCandidates, companyInvoices, paymentPacket} = JSON.parse(byId('account-data').textContent);
 let listMode = 'inactive';
 let selectedState = '';
 let selectedOutcome = '';
@@ -343,6 +354,32 @@ categorySelect.addEventListener('change', () => {
   updateList();
 });
 const sizeByBand = {'1-10':'small', '11-50':'small', '51-250':'mid-size', '251+':'large'};
+const companySizes = new Map([['small','Small'],['mid-size','Mid-size'],['large','Large']]);
+function renderPilotSize() {
+  const selected = byId('company-size').value;
+  const rows = new Map();
+  for (const [band, metrics] of Object.entries(pilotByBand)) {
+    const size = sizeByBand[band] ?? 'unknown';
+    if (selected && selected !== size) continue;
+    const totals = rows.get(size) ?? {companies:0, bills:0, outside:0, payments:0, paymentVolume:0};
+    for (const key of Object.keys(totals)) totals[key] += metrics[key];
+    rows.set(size, totals);
+  }
+  const visible = [...companySizes, ['unknown','Size unavailable']].flatMap(([size,label]) => {
+    const group = rows.get(size);
+    if (!group) return [];
+    const number = new Intl.NumberFormat('en-MX');
+    const amounts = [group.bills, group.outside, group.paymentVolume].map(value => money.format(value / 100));
+    return [row([label, number.format(group.companies), ...amounts, number.format(group.payments),
+      money.format(group.paymentVolume / group.payments / 100)])];
+  });
+  if (!visible.length) {
+    const empty = row(['No companies in this size group']);
+    empty.firstElementChild.colSpan = 7;
+    visible.push(empty);
+  }
+  byId('pilot-size-rows').replaceChildren(...visible);
+}
 function matchesSize(account) {
   const size = byId('company-size').value;
   return size === '' || sizeByBand[account.employeeBand] === size;
@@ -481,6 +518,7 @@ function showAccount() {
 
 function updateList() {
   const population = accounts.filter(inPopulation);
+  renderPilotSize();
   const query = byId('filter').value.trim().toUpperCase();
 const inactiveCount = population.filter(account => account.inactive).length;
 const eligible = population.filter(account => (listMode === 'all' || account.inactive) && (!selectedState || account.state === selectedState) &&

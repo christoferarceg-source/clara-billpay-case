@@ -59,6 +59,7 @@ export function build(tables) {
   const links = group(tables.payment_allocations, 'payment_id');
   const linkedObligations = new Set(tables.payment_allocations.map(row => row.obligation_id));
   const review = [], companies = [];
+  const pilotByBand = new Map();
   for (const company of tables.companies) {
     const id = company.company_id;
     const settled = payments.get(id) ?? [];
@@ -75,6 +76,18 @@ export function build(tables) {
     const total = known.reduce((sum, row) => sum + cents(row.amount_mxn), 0);
     const billpay = known.filter(row => row.settled_channel === 'BILLPAY').reduce((sum, row) => sum + cents(row.amount_mxn), 0);
     const inQuarter = settled.filter(row => quarter(row.created_at));
+    if (state === 'ACTIVE' && inQuarter.some(bulk)) {
+      const band = company.employee_band;
+      const group = pilotByBand.get(band) ?? {
+        companies:0, bills:0, outside:0, payments:0, paymentVolume:0
+      };
+      group.companies++;
+      group.bills += total;
+      group.outside += total - billpay;
+      group.payments += inQuarter.length;
+      group.paymentVolume += inQuarter.reduce((sum, payment) => sum + cents(payment.amount_mxn), 0);
+      pilotByBand.set(band, group);
+    }
     const noAuto = inQuarter.filter(row => !(links.get(row.payment_id) ?? []).some(link => link.method === 'AUTO'));
     const contribution = (economics.get(id) ?? []).reduce((sum, row) => sum + cents(row.contribution_mxn), 0);
     const billpayShare = total ? (billpay / total).toFixed(3) : '';
@@ -110,7 +123,7 @@ for (const company of companies) {
     return [[payment,matches[0]]];
   }));
 }
-return { review, companies, suggestions };
+return { review, companies, suggestions, pilotByBand: Object.fromEntries(pilotByBand) };
 }
 
 export const header = 'company_id,retention_state,billpay_share_3m,not_auto_matched_share_3m,contribution_3m_mxn';
@@ -148,7 +161,7 @@ const accounts = investigation(tables, result.review);
   const invoiceCandidates = Object.fromEntries(result.companies.flatMap(company => Object.entries(company.suggestions)));
   const companyInvoices = Object.fromEntries(result.companies.map(company => [company.id,company.candidates]));
   const paymentPacket = createHash('sha256').update(JSON.stringify(tables.payments)).digest('hex');
-  const accountData = JSON.stringify({accounts, cohorts: tables.dashboard_snapshot, suggestions: Object.fromEntries(result.suggestions), invoiceCandidates, companyInvoices, paymentPacket}).replaceAll('<', '\u003c');
+  const accountData = JSON.stringify({accounts, pilotByBand: result.pilotByBand, cohorts: tables.dashboard_snapshot, suggestions: Object.fromEntries(result.suggestions), invoiceCandidates, companyInvoices, paymentPacket}).replaceAll('<', '\u003c');
   const priorAccountData = JSON.stringify({accounts: accounts.map(account => (({outsideInvoices, employeeBand, ...prior}) => ({...prior, friction: prior.friction.map(row => row.slice(0,4))}))(account)),
     cohorts: tables.dashboard_snapshot}).replaceAll('<', '\u003c');
 writeFileSync(join(output, 'index.html'), investigationPage.replace('<!-- DATA -->', () => accountData)
