@@ -61,6 +61,15 @@ input[type=checkbox]{min-height:0;vertical-align:middle;margin-right:5px;accent-
 .inline-actions{display:flex;gap:8px;flex-wrap:wrap}
 @media(max-width:560px){.inline-pair{grid-template-columns:1fr}.inline-arrow span{transform:rotate(90deg)}}
 .provenance{max-width:68ch;font-size:.85rem;opacity:.8;margin:0 0 .5em}
+.pilot-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr));gap:12px;margin:16px 0}
+.pilot-card{min-width:0;padding:16px;background:#f6f9fb;border:1px solid var(--line);border-radius:10px}
+.pilot-heading{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+.pilot-heading h3{margin:0}.pilot-heading span{color:var(--muted);font-size:.875rem}
+.pilot-volume{margin-top:13px}.pilot-volume p{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 8px;margin:0 0 4px;font-size:.875rem}
+.pilot-track{height:8px;background:#e4ebf1;overflow:hidden;border-radius:4px}.pilot-fill{display:block;height:100%;background:var(--teal)}.pilot-fill.outside{background:#bb7738}
+.pilot-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:15px 0 0;padding-top:12px;border-top:1px solid var(--line)}
+.pilot-stats dt{color:var(--muted);font-size:.875rem}.pilot-stats dd{margin:2px 0 0;font-weight:700;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#pilot-size-rows + p{margin-bottom:0}
 </style>
 </head>
 <body>
@@ -80,12 +89,7 @@ input[type=checkbox]{min-height:0;vertical-align:middle;margin-right:5px;accent-
 <section class="card" aria-labelledby="pilot-size-title">
 <h2 id="pilot-size-title">Bulk payment pilot by company size</h2>
 <p class="muted">April to June 2026. The pilot group includes companies classified as active with at least one settled bulk payment in this period.</p>
-<div class="scroll" tabindex="0" role="region" aria-label="Pilot payment figures by company size">
-<table>
-<thead><tr><th scope="col">Company size</th><th scope="col">Companies</th><th scope="col">Bills with known channel</th><th scope="col">Bills paid outside BillPay</th><th scope="col">BillPay payment volume</th><th scope="col">BillPay payments</th><th scope="col">Payments per company</th><th scope="col">Average payment</th></tr></thead>
-<tbody id="pilot-size-rows"></tbody>
-</table>
-</div>
+<div id="pilot-size-rows" class="pilot-grid" aria-live="polite"></div>
 <p class="muted">Bill totals use invoice due dates. Payment figures use settled BillPay transfers created in the same period, across all payment methods. Payments per company is the quarterly payment count divided by the number of eligible companies. Average payment is payment volume divided by payment count.</p>
 </section>
 <div class="charts">
@@ -360,25 +364,54 @@ function renderPilotSize() {
   const rows = new Map();
   for (const [band, metrics] of Object.entries(pilotByBand)) {
     const size = sizeByBand[band] ?? 'unknown';
-    if (selected && selected !== size) continue;
     const totals = rows.get(size) ?? {companies:0, bills:0, outside:0, payments:0, paymentVolume:0};
     for (const key of Object.keys(totals)) totals[key] += metrics[key];
     rows.set(size, totals);
   }
+  const maximum = Math.max(1, ...Array.from(rows.values(), group => Math.max(group.bills, group.outside)));
+  const number = new Intl.NumberFormat('en-MX');
+  const compactMoney = new Intl.NumberFormat('en-MX', {
+    style:'currency', currency:'MXN', currencyDisplay:'code', notation:'compact', maximumFractionDigits:1
+  });
   const visible = [...companySizes, ['unknown','Size unavailable']].flatMap(([size,label]) => {
     const group = rows.get(size);
-    if (!group) return [];
-    const number = new Intl.NumberFormat('en-MX');
-    const amounts = [group.bills, group.outside, group.paymentVolume].map(value => money.format(value / 100));
-    return [row([label, number.format(group.companies), ...amounts, number.format(group.payments),
-      (group.payments / group.companies).toFixed(1), money.format(group.paymentVolume / group.payments / 100)])];
+    if (!group || (selected && selected !== size)) return [];
+    const heading = element('div', undefined, 'pilot-heading');
+    heading.append(element('h3', label), element('span', number.format(group.companies) + ' companies'));
+    const card = element('article', undefined, 'pilot-card');
+    card.append(heading);
+    for (const [name, value, kind] of [
+      ['Bills with known channel', group.bills, ''],
+      ['Paid outside BillPay', group.outside, 'outside']
+    ]) {
+      const metric = element('div', undefined, 'pilot-volume');
+      const caption = element('p');
+      const amount = element('strong', compactMoney.format(value / 100));
+      amount.title = money.format(value / 100);
+      caption.append(element('span', name), amount);
+      const track = element('div', undefined, 'pilot-track');
+      track.setAttribute('aria-hidden', 'true');
+      const fill = element('span', undefined, 'pilot-fill ' + kind);
+      fill.style.width = (100 * value / maximum) + '%';
+      track.append(fill);
+      metric.append(caption, track);
+      card.append(metric);
+    }
+    const stats = element('dl', undefined, 'pilot-stats');
+    for (const [name, value] of [
+      ['BillPay payments', number.format(group.payments)],
+      ['Payments per company', (group.payments / group.companies).toFixed(1)],
+      ['Average payment', money.format(group.paymentVolume / group.payments / 100)],
+      ['BillPay payment volume', compactMoney.format(group.paymentVolume / 100)]
+    ]) {
+      const metric = element('div');
+      metric.append(element('dt', name), element('dd', value));
+      stats.append(metric);
+    }
+    card.append(stats);
+    return [card];
   });
-  if (!visible.length) {
-    const empty = row(['No companies in this size group']);
-    empty.firstElementChild.colSpan = 8;
-    visible.push(empty);
-  }
-  byId('pilot-size-rows').replaceChildren(...visible);
+  byId('pilot-size-rows').replaceChildren(...(visible.length ? visible : [element('p', 'No companies in this size group')]));
 }
 function matchesSize(account) {
   const size = byId('company-size').value;
