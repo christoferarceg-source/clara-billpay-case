@@ -34,15 +34,16 @@ footer { margin-top: 10px; color: #435753; }
 <table>
 <thead><tr><th scope="col">Scenario and assumptions</th><th scope="col">Contribution</th><th scope="col">Cost</th><th scope="col">Net</th></tr></thead>
 <tbody>
-<tr><td><strong>F · Retention.</strong> Treat half of 40 lapsed bulk users, assuming half of their MXN 94M quarterly outside spend. Recover 25% for two full quarters at 0.93% yield. The 19 active accounts are a separate test, with upside excluded here.</td><td>219k</td><td>264k</td><td>−45k</td></tr>
+<tr><td><strong>F · Retention.</strong> If treatment represents half of active bulk payers’ MXN 676M quarterly bill volume, an 8-point lift held for two full quarters at a 0.93% yield gives this scenario. Actual pilot timing can reduce returns.</td><td>503k</td><td>264k</td><td>+239k</td></tr>
 <tr><td><strong>C · Collections.</strong> Ramp linearly to MXN 9M/month in month six across 25 firms. All-new volume yields 0.3% collections fees plus about MXN 550/month in net SPEI fees at full scale. If it replaces existing volume, subtract about MXN 251k of baseline contribution over six months.</td><td>83k if all new</td><td>598k</td><td>−515k if all new</td></tr>
 </tbody>
 </table>
-<p>Retention breaks even near 30% recovery in the treated group under these assumptions. A slower ramp lowers returns. Collections fees are untested. Lending needs 6–10 weeks for the credit-policy change, so the pilot starts with own funds.</p>
+<p>The retention scenario assumes representative volume and sustained lift. Collections fees are untested. Lending needs 6–10 weeks for the credit-policy change, so the pilot starts with own funds.</p>
 
 <h2>What would change the decision</h2>
-<p>Q1 uses 8 of 36 engineer-weeks, 1 of 6 design-weeks, 10 CS hours and MXN 40k external spend. Randomize within the active and lapsed groups. At 90 days, measure automatic matching, BillPay share and incremental contribution against controls. Fund Option A stage 1 in Q2 (12 engineer-weeks) if share improves by at least 8 percentage points, matching improves, and contribution supports the build. Stop the matching bet below 3 points. Between those thresholds, gather more evidence. Reserve remaining capacity.</p>
-<p>Matching friction is plausible, but the packet cannot establish causality. Matching time is consent-limited, some due dates are inferred, and the exit survey is self-selected. With small test groups, report uncertainty alongside the observed lift.</p>
+<p>In Q1, use 8 of 36 engineer-weeks, 1 of 6 design-weeks, 10 CS hours and MXN 40k external spend. Randomize the 180 active bulk payers by company, balancing baseline share and volume. Offer guided UUID bulk upload to treatment. Keep lapsed accounts exploratory. At 90 days, compare BillPay share, automatic matching and incremental contribution against controls.</p>
+<p><strong>Q2 funding rule.</strong> Proceed at an 8-point lift with better matching only if a conservative six-month projection covers Stage 1. Its 12 engineer-weeks cost MXN 336k. Reserving the full MXN 180k external budget for Option A gives a MXN 516k planning ceiling. At 8 points and 0.93% yield, that requires at least MXN 347M in reached quarterly bill volume, about half the eligible base, assuming two full quarters at scale. Stop below 3 points. Extend the test if the result is inconclusive.</p>
+<p>Matching friction is plausible, but the packet cannot establish causality. Matching time is consent-limited, some due dates are inferred, and the exit survey is self-selected. Report uncertainty and check whether a few large accounts drive the result.</p>
 </main>
 <footer>Source: Payments Mexico case packet, eight CSVs and Annexes 1–7. Costs include engineering at MXN 28k/week plus external spend.</footer>
 </body>

@@ -288,10 +288,10 @@ header nav a:hover,header nav a:focus-visible{color:#fff}
 <div class="financial-cards">
   <article class="financial-card financial-card-priority">
     <h4>F · Retention experiment</h4>
-    <p class="financial-cost"><strong>MXN 264k</strong> <span>all-in cost · MXN 219k illustrative six-month contribution</span></p>
+    <p class="financial-cost"><strong>MXN 264k</strong> <span>all-in cost · MXN 503k illustrative six-month contribution</span></p>
     <ul>
-      <li>The 40 mid-sized bulk-file customers who stopped paid <strong>MXN 94.0M</strong> of bills elsewhere last quarter. Assume half that volume is assigned to treatment, 25% is recovered for two full quarters, and the 0.93% yield holds. That yields about <strong>MXN 219k over six months</strong>, or MXN 45k below cost. Recovery of about 30% breaks even under those assumptions. The active group is separate and its upside is excluded.</li>
-      <li>The 19 customers still paying us but sending more elsewhere every month earned us <strong>MXN 484,480</strong> in April–June. They are the group to test on, because we do not have to win them back first.</li>
+      <li>There are 180 Annex 1 ACTIVE companies with a settled BULK_FILE or BULK_FILE_V2 payment created in April–June. Their April–June bills recorded as paid through BillPay or elsewhere totaled MXN 675.8M, including MXN 202.2M paid elsewhere.</li>
+      <li>If treatment represents half of that bill volume, an 8-percentage-point lift in BillPay share sustained for two full quarters at the observed 0.93% yield generates about <strong>MXN 503k</strong>, or MXN 239k above Option F’s cost. This is a scenario; actual ramp and effect may differ. The lapsed group is exploratory and excluded from this estimate.</li>
       <li>How much room there is: the old bulk file matches 80.5% of its 2,723 payments to an invoice by itself. The new template, which carries the invoice number, matches 98.7% — but only 76 payments have used it, and those customers chose to try it. So about 18 points of room, as a lead worth testing rather than a result. <a href="billpay-app/output/index.html?company=CMP-10041" data-app="index.html?company=CMP-10041">CMP-10041 is the worked example</a>: 18 bills paid elsewhere and three settled bulk transfers still unlinked.</li>
     </ul>
   </article>
@@ -361,10 +361,10 @@ header nav a:hover,header nav a:focus-visible{color:#fff}
 </details>
 
 <h3>Approve now, and what would change my mind</h3>
-<p>Split the 19 still-paying customers and the 40 who stopped into test and comparison groups separately — one is about winning more of their bills, the other about getting them back, and they will not move at the same speed. Measure how often someone has to link a payment by hand first, then the share of bills coming through BillPay, then the extra contribution against the comparison group. Here is what I am committing to in advance, read at 90 days:</p>
+<p>Randomize the 180 active bulk payers by company, balancing baseline share and bill volume. Offer guided UUID bulk upload to treatment while controls keep the usual workflow. Keep the lapsed group exploratory. At 90 days compare BillPay share, automatic matching and incremental contribution against controls. Report uncertainty and check whether a few large accounts drive the result.</p>
 <ul>
-  <li><strong>Fund stage 1 of Option A</strong> if the test group’s BillPay share is at least 8 percentage points above the comparison group, automatic matching improves, and contribution supports the build. Stage 1 is 12 engineer-weeks and fits inside Quarter 2.</li>
-  <li><strong>Drop the matching idea below a 3-point lift</strong>, even if people are linking fewer payments by hand. Gather more evidence between the two thresholds. A smaller lift would put the next investment toward winning more of our active customers’ bills.</li>
+  <li><strong>Fund stage 1 of Option A</strong> at an 8-point lift with improved automatic matching and conservative projected contribution that covers the build. The 12 engineer-weeks cost MXN 336k. Allowing the full MXN 180k Option A external budget gives a conservative MXN 516k planning ceiling, since the annex does not split it by stage. At an 8-point lift and 0.93% yield, that requires at least MXN 347M in reached quarterly bill volume for two full quarters after rollout. Reduce the projection for lower adoption, a slower ramp or a lower contribution yield.</li>
+  <li><strong>Drop the matching idea below a 3-point lift</strong>, even if people are linking fewer payments by hand. Gather more evidence between the two thresholds. If the result is inconclusive, extend the test before committing to the build.</li>
   <li><strong>Look at Option D again</strong> only for a group matched on both age <em>and</em> how they were sold to, that earns back its own discount. Today’s comparison cannot separate those two things.</li>
   <li><strong>Look at Option C again</strong> once Lending ships the credit-policy change and one real customer has agreed to pay a collection fee, so the 0.3% stops being a guess.</li>
   <li><strong>Do not build the plan around Provider A’s six-week promise.</strong> They have missed two before, by four weeks and by nine. Stage 1 works off the next-day file they already send us.</li>
