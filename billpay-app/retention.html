@@ -82,11 +82,11 @@ input[type=checkbox]{min-height:0;vertical-align:middle;margin-right:5px;accent-
 <p class="muted">April to June 2026. The pilot group includes companies classified as active with at least one settled bulk payment in this period.</p>
 <div class="scroll" tabindex="0" role="region" aria-label="Pilot payment figures by company size">
 <table>
-<thead><tr><th scope="col">Company size</th><th scope="col">Companies</th><th scope="col">Bills with known channel</th><th scope="col">Bills paid outside BillPay</th><th scope="col">BillPay payment volume</th><th scope="col">BillPay payments</th><th scope="col">Average payment</th></tr></thead>
+<thead><tr><th scope="col">Company size</th><th scope="col">Companies</th><th scope="col">Bills with known channel</th><th scope="col">Bills paid outside BillPay</th><th scope="col">BillPay payment volume</th><th scope="col">BillPay payments</th><th scope="col">Payments per company</th><th scope="col">Average payment</th></tr></thead>
 <tbody id="pilot-size-rows"></tbody>
 </table>
 </div>
-<p class="muted">Bill totals use invoice due dates. Payment figures use settled BillPay transfers created in the same period, across all payment methods. The average is total payment volume divided by the number of payments.</p>
+<p class="muted">Bill totals use invoice due dates. Payment figures use settled BillPay transfers created in the same period, across all payment methods. Payments per company is the quarterly payment count divided by the number of eligible companies. Average payment is payment volume divided by payment count.</p>
 </section>
 <div class="charts">
 <section class="card" aria-labelledby="cohort-title">
@@ -371,11 +371,11 @@ function renderPilotSize() {
     const number = new Intl.NumberFormat('en-MX');
     const amounts = [group.bills, group.outside, group.paymentVolume].map(value => money.format(value / 100));
     return [row([label, number.format(group.companies), ...amounts, number.format(group.payments),
-      money.format(group.paymentVolume / group.payments / 100)])];
+      (group.payments / group.companies).toFixed(1), money.format(group.paymentVolume / group.payments / 100)])];
   });
   if (!visible.length) {
     const empty = row(['No companies in this size group']);
-    empty.firstElementChild.colSpan = 7;
+    empty.firstElementChild.colSpan = 8;
     visible.push(empty);
   }
   byId('pilot-size-rows').replaceChildren(...visible);
