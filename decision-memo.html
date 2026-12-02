@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BillPay Mexico decision memo</title>
 <style>
-@page { size: Letter; margin: .52in; }
+@page { size: Letter; margin: .45in; }
 * { box-sizing: border-box; }
 body { max-width: 7.46in; margin: 32px auto; padding: 0 16px; font: 16px/1.42 system-ui, sans-serif; color: #182826; }
 h1 { margin: 0 0 12px; font-size: 2rem; line-height: 1.14; letter-spacing: -.035em; }
@@ -15,36 +15,33 @@ table { width: 100%; border-collapse: collapse; margin: 7px 0; }
 th, td { border-bottom: 1px solid #afc2bb; padding: 5px 7px; text-align: left; vertical-align: top; }
 th { color: #246052; }
 footer { margin-top: 10px; color: #435753; }
-@media print { body { margin: 0; padding: 0; font-size: 10pt; line-height: 1.28; } h1 { font-size: 22pt; } table { break-inside: avoid; } }
+@media print { body { margin: 0; padding: 0; font-size: 9.7pt; line-height: 1.24; } h1 { font-size: 22pt; } table { break-inside: avoid; } }
 </style>
 </head>
 <body>
 <main>
-<h1>BillPay Mexico<br>Test whether easier matching wins back spend</h1>
-<p><strong>Decision.</strong> Fund Option F in Q1 for MXN 264k. Use Q2 to act on the experiment. Defer the financing offer, ERP integration, provider migration, and collections pilot.</p>
+<h1>BillPay Mexico<br>Make it easier to see which bills were paid</h1>
+<p>Clara’s BillPay lets companies in Mexico pay suppliers through SPEI using their own money or Clara credit. The dashboard shows a drop in use around month five and flags 454 companies as inactive. Sales wants to bring back the offer that waived financing fees for the first 120 days. The case asks Clara to explain the drop and decide where to invest over the next two quarters.</p>
+<p><strong>My recommendation.</strong> Spend MXN 264k in the first quarter to test whether easier invoice matching helps customers pay more of their bills through BillPay. Wait for the results before funding a larger build. Defer the financing offer, ERP integration, provider switch, and collections pilot.</p>
 
-<h2>What happened and what it is worth</h2>
-<p>The month-five drop lines up with the 120-day financing offer ending. At the same tenure, December retention was 47.7% and January was 84.4%. Acquisition channel also changed, so this comparison cannot isolate the offer’s effect. Of 454 dashboard-inactive accounts, 240 met the case’s lapsed definition. The other 214 were still paying in the longer window (94), had few bills due (90), or had incomplete invoice coverage (30).</p>
-<p>BillPay contributed MXN 7.79M in April–June. Active customers paid MXN 238.8M in bills elsewhere. At the observed 0.93% contribution yield, each MXN 1M shifted to BillPay is worth about MXN 9.3k, assuming today’s funding mix.</p>
+<h2>What the payment records show</h2>
+<p>Some customers joined for 120 days of free financing. At month five, 47.7% of December signups were still paying through BillPay, compared with 84.4% of January signups. The drop coincides with the offer ending. Eligibility depended on how customers signed up, so the data cannot isolate the offer’s effect.</p>
+<p>The dashboard flagged 454 companies as inactive. Under the case rules, 240 had stopped paying through BillPay. Of the other 214, 94 had paid earlier in the review period, 90 had few bills due, and we had incomplete invoice records for 30.</p>
 
-<h2>Who chooses BillPay</h2>
-<p>Small-business owners buy for cash flexibility. Outside accountants often run payments. At larger companies, controllers buy and accounts-payable analysts use it. Banks offer cheap SPEI and ERPs prepare and reconcile payment files. BillPay combines supplier payments, invoice linkage, approvals, and credit. That combination earns repeat use when it saves work at month-end.</p>
+<h2>What customers need</h2>
+<p>Small business owners want to pay suppliers on time while keeping cash available. Their accountants often make the payments. At larger companies, finance leaders choose the tool and accounts payable staff use it. A bank can send a low cost bank transfer through SPEI. Accounting software can prepare payment files and reconcile them later. BillPay brings payment, invoice matching, approval, and credit together. Its value is clearest when staff can see which invoices were paid without doing more work at month end.</p>
+<p><strong>Start with mid-size finance teams.</strong> Companies with 51 to 250 employees make up 107 of the 180 companies eligible for the pilot. They made 60% of the group’s BillPay payments and paid MXN 117.1M in bills elsewhere from April to June. Payment frequency and average payment size were similar across company sizes, so the priority comes from reaching more teams with this workflow.</p>
 
-<h2>Six-month incremental contribution, in MXN</h2>
-<table>
-<thead><tr><th scope="col">Scenario and assumptions</th><th scope="col">Contribution</th><th scope="col">Cost</th><th scope="col">Net</th></tr></thead>
-<tbody>
-<tr><td><strong>F · Retention.</strong> If treatment represents half of active bulk payers’ MXN 676M quarterly bill volume, an 8-point lift held for two full quarters at a 0.93% yield gives this scenario. Actual pilot timing can reduce returns.</td><td>503k</td><td>264k</td><td>+239k</td></tr>
-<tr><td><strong>C · Collections.</strong> Ramp linearly to MXN 9M/month in month six across 25 firms. All-new volume yields 0.3% collections fees plus about MXN 550/month in net SPEI fees at full scale. If it replaces existing volume, subtract about MXN 251k of baseline contribution over six months.</td><td>83k if all new</td><td>598k</td><td>−515k if all new</td></tr>
-</tbody>
-</table>
-<p>The retention scenario assumes representative volume and sustained lift. Collections fees are untested. Lending needs 6–10 weeks for the credit-policy change, so the pilot starts with own funds.</p>
+<h2>What it could be worth over six months (MXN)</h2>
+<p>BillPay earned MXN 7.79M in contribution after variable costs from April to June. Active customers paid MXN 238.8M elsewhere. At the same funding mix, moving MXN 1M to BillPay adds about MXN 9.3k in contribution.</p>
+<p><strong>Improve invoice matching.</strong> At the historical contribution rate of 0.93%, covering the MXN 516k planning budget for the first stage would require about MXN 55.5M in additional BillPay payments over six months. The test will estimate how much more customers pay through BillPay and how much Clara earns on those payments.</p>
+<p><strong>Help customers collect money and use it to pay suppliers.</strong> Even at the case target of MXN 9M a month from day one, with all volume new and customers paying the proposed 0.3% fee, six months would add about MXN 165k against MXN 598k in cost. The fee is untested. A credit policy change takes 6 to 10 weeks.</p>
 
-<h2>What would change the decision</h2>
-<p>In Q1, use 8 of 36 engineer-weeks, 1 of 6 design-weeks, 10 CS hours and MXN 40k external spend. Randomize the 180 active bulk payers by company, balancing baseline share and volume. Offer guided UUID bulk upload to treatment. Keep lapsed accounts exploratory. At 90 days, compare BillPay share, automatic matching and incremental contribution against controls.</p>
-<p><strong>Q2 funding rule.</strong> Proceed at an 8-point lift with better matching only if a conservative six-month projection covers Stage 1. Its 12 engineer-weeks cost MXN 336k. Reserving the full MXN 180k external budget for Option A gives a MXN 516k planning ceiling. At 8 points and 0.93% yield, that requires at least MXN 347M in reached quarterly bill volume, about half the eligible base, assuming two full quarters at scale. Stop below 3 points. Extend the test if the result is inconclusive.</p>
-<p>Matching friction is plausible, but the packet cannot establish causality. Matching time is consent-limited, some due dates are inferred, and the exit survey is self-selected. Report uncertainty and check whether a few large accounts drive the result.</p>
+<h2>What we’ll do and how we’ll decide</h2>
+<p>In the first quarter, use 8 of 36 engineer weeks, 1 of 6 design weeks, 10 Customer Success hours, and MXN 40k in external spending. Randomly assign 180 companies that still use BillPay for bulk payments to two groups, balancing company size, starting bill volume, and use of BillPay. Show one group how to include invoice IDs in bulk uploads. The other group keeps its usual process. Review companies that stopped paying separately.</p>
+<p>After 90 days, compare automatic matching and the share of bills customers pay through BillPay. I propose stopping below a 3 percentage point gain. At 8 points or more, fund the first stage only if matching improves and the measured contribution can cover the cost at the scale we can reach. The MXN 516k planning budget includes MXN 336k for engineering and reserves all MXN 180k of Option A’s external budget. Extend the test if the result is unclear.</p>
+<p>The data cannot tell us whether matching problems caused customers to leave. Some due dates are estimates, matching time covers only customers who agreed to be measured, and survey responses may be biased. Check whether a few large accounts drive the result.</p>
 </main>
-<footer>Source: Payments Mexico case packet, eight CSVs and Annexes 1–7. Costs include engineering at MXN 28k/week plus external spend.</footer>
+<footer>Source: Payments Mexico case packet, eight CSV files and Annexes 1 to 7. Engineering is valued at MXN 28k per week.</footer>
 </body>
 </html>
