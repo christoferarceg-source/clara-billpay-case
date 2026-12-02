@@ -149,7 +149,7 @@ const accounts = investigation(tables, result.review);
   const companyInvoices = Object.fromEntries(result.companies.map(company => [company.id,company.candidates]));
   const paymentPacket = createHash('sha256').update(JSON.stringify(tables.payments)).digest('hex');
   const accountData = JSON.stringify({accounts, cohorts: tables.dashboard_snapshot, suggestions: Object.fromEntries(result.suggestions), invoiceCandidates, companyInvoices, paymentPacket}).replaceAll('<', '\u003c');
-  const priorAccountData = JSON.stringify({accounts: accounts.map(account => (({outsideInvoices, ...prior}) => ({...prior, friction: prior.friction.map(row => row.slice(0,4))}))(account)),
+  const priorAccountData = JSON.stringify({accounts: accounts.map(account => (({outsideInvoices, employeeBand, ...prior}) => ({...prior, friction: prior.friction.map(row => row.slice(0,4))}))(account)),
     cohorts: tables.dashboard_snapshot}).replaceAll('<', '\u003c');
 writeFileSync(join(output, 'index.html'), investigationPage.replace('<!-- DATA -->', () => accountData)
     .replace('<!-- INLINE_MATCH -->', () => readFileSync(new URL('./inline-match.js', import.meta.url), 'utf8'))

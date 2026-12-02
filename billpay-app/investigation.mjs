@@ -67,7 +67,7 @@ export function investigation(tables, review) {
         ? ['Review matching exceptions', 'This customer still pays through BillPay. Review the settled bulk payments with missing or manual invoice links before reaching out.']
         : ['Monitor payment activity', 'This customer paid through BillPay in the last 30 days. Review its outside-paid bills and payment share for signs of a shift.'];
     }
-    accounts.push({id, inactive, industry:company.industry, state:summary.get(id)[1], metrics:summary.get(id).slice(2),
+    accounts.push({id, inactive, employeeBand:company.employee_band, industry:company.industry, state:summary.get(id)[1], metrics:summary.get(id).slice(2),
       timeline, outside, friction, suggestion,
       outsideInvoices: bills.filter(row => row.due_at >= '2026-04-01' && row.due_at < '2026-07-01' && row.settled_channel === 'OUTSIDE')
         .map(row => ({id:row.obligation_id,supplier:row.supplier_id,amount:row.amount_mxn,settled:row.settled_at,source:row.channel_source}))});

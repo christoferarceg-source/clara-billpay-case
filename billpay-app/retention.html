@@ -72,6 +72,7 @@ input[type=checkbox]{min-height:0;vertical-align:middle;margin-right:5px;accent-
 <h2 id="dashboard">BillPay activity</h2>
 <p class="muted">Reporting date July 6, 2026 · Activity window June 6 through July 5</p>
 <div class="controls"><div><label for="population">Companies to include</label><select id="population"><option value="mature">Activated before January 8, 2026</option><option value="all">All companies</option></select></div>
+<div><label for="company-size">Company size</label><select id="company-size"><option value="">All sizes</option><option value="small">Small (1–50 employees)</option><option value="mid-size">Mid-size (51–250 employees)</option><option value="large">Large (251+ employees)</option></select></div>
 <button id="inactive" class="primary" type="button" aria-controls="accounts" aria-expanded="false">Inactive companies</button>
 <button id="all-accounts" type="button">Explore all companies</button>
 </div>
@@ -79,7 +80,7 @@ input[type=checkbox]{min-height:0;vertical-align:middle;margin-right:5px;accent-
 <div class="charts">
 <section class="card" aria-labelledby="cohort-title">
 <h2 id="cohort-title">How many companies keep paying?</h2>
-<p class="muted">Each row shows how many of the same companies made at least one completed BillPay payment in that 30-day window. Month 1 starts on each company’s first payment.</p>
+<p class="muted">This chart covers all company sizes. Each row shows how many of the same companies made at least one completed BillPay payment in that 30-day window. Month 1 starts on each company’s first payment.</p>
 <div id="cohort-chart" class="bars"></div>
 </section>
 <section class="card" aria-labelledby="states-title">
@@ -341,7 +342,13 @@ categorySelect.addEventListener('change', () => {
   selectedState = categorySelect.value;
   updateList();
 });
-const inPopulation = account => byId('population').value === 'all' || account.state !== 'IMMATURE';
+const sizeByBand = {'1-10':'small', '11-50':'small', '51-250':'mid-size', '251+':'large'};
+function matchesSize(account) {
+  const size = byId('company-size').value;
+  return size === '' || sizeByBand[account.employeeBand] === size;
+}
+const inPopulation = account => matchesSize(account) &&
+  (byId('population').value === 'all' || account.state !== 'IMMATURE');
 
 function element(tag, text, className) {
   const node = document.createElement(tag);
@@ -480,7 +487,7 @@ const eligible = population.filter(account => (listMode === 'all' || account.ina
     (!selectedOutcome || outcomes[account.id]?.outcome === selectedOutcome));
 const matches = eligible.filter(account => account.id.toUpperCase().includes(query) && (!byId('follow-up').checked || recurringOutside(account)));
 byId('inactive').textContent = 'Inactive companies · ' + inactiveCount;
-byId('all-accounts').textContent = 'Explore all companies · ' + accounts.length;
+byId('all-accounts').textContent = 'Explore all companies · ' + accounts.filter(matchesSize).length;
 byId('accounts-title').textContent = selectedOutcome ? 'Customer outcome · ' + outcomeLabels[selectedOutcome] : listMode === 'all' ? 'All companies' : 'Inactive companies' + (selectedState ? ' · ' + stateLabel(selectedState) : '');
 byId('account-scope').textContent = listMode === 'all'
   ? 'Includes both companies that paid recently and companies marked inactive.'
@@ -508,12 +515,14 @@ function openAccounts(mode = 'inactive', state = '', outcome = '') {
 byId('inactive').addEventListener('click', () => {byId('filter').value = ''; openAccounts();});
 byId('all-accounts').addEventListener('click', () => {byId('population').value = 'all'; byId('filter').value = ''; openAccounts('all');});
 byId('population').addEventListener('change', updateList);
+byId('company-size').addEventListener('change', updateList);
 byId('filter').addEventListener('input', updateList);
 byId('follow-up').addEventListener('change', updateList);
 byId('account').addEventListener('change', showAccount);
 if (demo) {
   byId('demo').hidden = false;
   byId('demo').addEventListener('click', () => {
+    if (!matchesSize(demo)) byId('company-size').value = '';
     if (!inPopulation(demo)) byId('population').value = 'all';
     byId('follow-up').checked = false;
     byId('filter').value = demo.id;
